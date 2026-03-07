@@ -27,6 +27,8 @@ const ProductDetail = () => {
     : 0;
 
   const related = getBestSellers().filter(p => p.id !== product.id).slice(0, 4);
+  const bacWater = products.find(p => p.slug === "bac-water-10ml");
+  const isPeptide = product.category === "Peptides" || product.category === "Research Compounds" || product.category === "Bundles";
 
   const toggleAccordion = (id: string) => {
     setOpenAccordion(prev => prev === id ? null : id);
