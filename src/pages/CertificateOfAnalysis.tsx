@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Search, FileCheck, Download, FlaskConical } from "lucide-react";
 import { products } from "@/data/products";
+import { generateCOA } from "@/lib/generateCOA";
 
 const CertificateOfAnalysis = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -53,7 +54,10 @@ const CertificateOfAnalysis = () => {
                   <p className="text-xs text-muted-foreground">Pack: {p.packSize}</p>
                 </div>
               </div>
-              <button className="mt-4 w-full flex items-center justify-center gap-2 py-2.5 border border-border rounded-lg text-sm font-medium hover:bg-muted transition-colors">
+              <button
+                onClick={() => generateCOA(p)}
+                className="mt-4 w-full flex items-center justify-center gap-2 py-2.5 border border-border rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+              >
                 <Download className="h-4 w-4" /> Download COA
               </button>
             </div>
