@@ -119,11 +119,34 @@ const ProductDetail = () => {
                     </button>
                   </div>
                 </div>
+
+                {/* BAC Water add-on */}
+                {isPeptide && bacWater && product.slug !== "bac-water-10ml" && (
+                  <label className="flex items-center gap-3 p-3 rounded-lg border border-border cursor-pointer hover:bg-surface-elevated transition-colors">
+                    <input
+                      type="checkbox"
+                      checked={addBacWater}
+                      onChange={(e) => setAddBacWater(e.target.checked)}
+                      className="h-4 w-4 rounded border-border text-primary focus:ring-primary"
+                    />
+                    <Droplets className="h-5 w-5 text-teal-light shrink-0" />
+                    <div className="flex-1">
+                      <span className="text-sm font-medium">Add BAC Water 10ml</span>
+                      <span className="text-xs text-muted-foreground block">For reconstitution</span>
+                    </div>
+                    <span className="text-sm font-semibold">${bacWater.price.toFixed(2)}</span>
+                  </label>
+                )}
+
                 <button
-                  onClick={() => addItem(product, quantity)}
+                  onClick={() => {
+                    addItem(product, quantity);
+                    if (addBacWater && bacWater) addItem(bacWater, quantity);
+                  }}
                   className="w-full bg-primary text-primary-foreground py-3.5 rounded-lg font-medium flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
                 >
-                  <ShoppingCart className="h-5 w-5" /> Add to Cart — ${(product.price * quantity).toFixed(2)}
+                  <ShoppingCart className="h-5 w-5" /> Add to Cart — $
+                  {((product.price + (addBacWater && bacWater ? bacWater.price : 0)) * quantity).toFixed(2)}
                 </button>
                 <button className="w-full border border-border py-3 rounded-lg font-medium flex items-center justify-center gap-2 hover:bg-muted transition-colors text-sm">
                   <Zap className="h-4 w-4" /> Buy Now
