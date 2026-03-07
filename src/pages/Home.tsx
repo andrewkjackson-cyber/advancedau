@@ -18,7 +18,13 @@ const testimonials = [
 ];
 
 const Home = () => {
-  const bestSellers = getBestSellers();
+  const featuredSlugs = [
+    "retatrutide-10mg", "ghk-cu-50mg", "melanotan-ii-10mg",
+    "ghk-cu-serum", "ahk-cu-serum", "ahk-cu-100mg",
+  ];
+  const featuredProducts = featuredSlugs
+    .map(slug => products.find(p => p.slug === slug))
+    .filter(Boolean) as typeof products;
 
   return (
     <>
