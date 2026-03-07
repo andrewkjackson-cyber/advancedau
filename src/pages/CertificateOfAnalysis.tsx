@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Search, FileCheck, Download, FlaskConical } from "lucide-react";
 import { products } from "@/data/products";
+import { generateCOA } from "@/lib/generateCOA";
 
 const CertificateOfAnalysis = () => {
   const [searchQuery, setSearchQuery] = useState("");
