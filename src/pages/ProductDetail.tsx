@@ -207,10 +207,14 @@ const ProductDetail = () => {
       {product.inStock && (
         <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border p-4 md:hidden z-40">
           <button
-            onClick={() => addItem(product, quantity)}
+            onClick={() => {
+              addItem(product, quantity);
+              if (addBacWater && bacWater) addItem(bacWater, quantity);
+            }}
             className="w-full bg-primary text-primary-foreground py-3.5 rounded-lg font-medium flex items-center justify-center gap-2"
           >
-            <ShoppingCart className="h-5 w-5" /> Add to Cart — ${(product.price * quantity).toFixed(2)}
+            <ShoppingCart className="h-5 w-5" /> Add to Cart — $
+            {((product.price + (addBacWater && bacWater ? bacWater.price : 0)) * quantity).toFixed(2)}
           </button>
         </div>
       )}
