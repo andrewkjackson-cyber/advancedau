@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
-import { ChevronRight, Minus, Plus, ShoppingCart, Zap, FlaskConical, Truck, FileCheck, ChevronDown } from "lucide-react";
-import { getProductBySlug, getBestSellers } from "@/data/products";
+import { ChevronRight, Minus, Plus, ShoppingCart, Zap, FlaskConical, Truck, FileCheck, ChevronDown, Droplets } from "lucide-react";
+import { getProductBySlug, getBestSellers, products } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import ProductCard from "@/components/ProductCard";
 
