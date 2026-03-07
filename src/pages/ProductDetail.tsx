@@ -10,6 +10,7 @@ const ProductDetail = () => {
   const product = getProductBySlug(slug || "");
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
+  const [addBacWater, setAddBacWater] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<string | null>("description");
 
   if (!product) {

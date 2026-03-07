@@ -143,25 +143,14 @@ const Header = () => {
       {/* Mobile nav */}
       {isMobileOpen && (
         <div className="md:hidden bg-background border-t border-border animate-fade-in">
-          <div className="container mx-auto px-4 py-4 space-y-1">
-            <Link to="/" onClick={() => setMobileOpen(false)} className="block py-3 text-sm font-medium border-b border-border">Home</Link>
-            <Link to="/shop" onClick={() => setMobileOpen(false)} className="block py-3 text-sm font-medium border-b border-border">Shop</Link>
-            <Link to="/certificate-of-analysis" onClick={() => setMobileOpen(false)} className="block py-3 text-sm font-medium border-b border-border">Certificate of Analysis</Link>
-            <div className="py-3 border-b border-border">
-              <button
-                onClick={() => setHelpOpen(!isHelpOpen)}
-                className="flex items-center justify-between w-full text-sm font-medium"
-              >
-                Help & Support
-                <ChevronDown className={`h-4 w-4 transition-transform ${isHelpOpen ? "rotate-180" : ""}`} />
-              </button>
-              {isHelpOpen && (
-                <div className="mt-2 pl-4 space-y-1 animate-fade-in">
-                  <Link to="/privacy-policy" onClick={() => setMobileOpen(false)} className="block py-2 text-sm text-muted-foreground">Privacy Policy</Link>
-                  <Link to="/terms-and-conditions" onClick={() => setMobileOpen(false)} className="block py-2 text-sm text-muted-foreground">Terms & Conditions</Link>
-                  <Link to="/contact" onClick={() => setMobileOpen(false)} className="block py-2 text-sm text-muted-foreground">Contact Us</Link>
-                </div>
-              )}
+          <div className="container mx-auto px-4 py-4">
+            <div className="grid grid-cols-2 gap-2">
+              <Link to="/" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors">Home</Link>
+              <Link to="/shop" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors">Shop</Link>
+              <Link to="/certificate-of-analysis" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors text-center">COA</Link>
+              <Link to="/contact" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors">Contact Us</Link>
+              <Link to="/privacy-policy" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors text-center">Privacy Policy</Link>
+              <Link to="/terms-and-conditions" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors text-center">Terms</Link>
             </div>
           </div>
         </div>
