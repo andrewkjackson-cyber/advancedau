@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Truck, FlaskConical, ShieldCheck, BadgeCheck, Star, ArrowRight, FileCheck } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
-import { getBestSellers } from "@/data/products";
+import { products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 
 const trustFeatures = [
@@ -18,7 +18,13 @@ const testimonials = [
 ];
 
 const Home = () => {
-  const bestSellers = getBestSellers();
+  const featuredSlugs = [
+    "retatrutide-10mg", "ghk-cu-50mg", "melanotan-ii-10mg",
+    "ghk-cu-serum", "ahk-cu-serum", "ahk-cu-100mg",
+  ];
+  const featuredProducts = featuredSlugs
+    .map(slug => products.find(p => p.slug === slug))
+    .filter(Boolean) as typeof products;
 
   return (
     <>
@@ -81,11 +87,11 @@ const Home = () => {
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
-            <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Best-Selling Products</h2>
-            <p className="text-muted-foreground max-w-md mx-auto">Our most popular research-grade peptides, trusted by labs across Australia.</p>
+            <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Most Popular</h2>
+            <p className="text-muted-foreground max-w-md mx-auto">Our most popular research-grade peptides and serums.</p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-            {bestSellers.map((p) => (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6">
+            {featuredProducts.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>
