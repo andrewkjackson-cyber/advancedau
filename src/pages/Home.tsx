@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Truck, FlaskConical, ShieldCheck, BadgeCheck, Star, ArrowRight, FileCheck } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
-import { getBestSellers } from "@/data/products";
+import { products } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 
 const trustFeatures = [
