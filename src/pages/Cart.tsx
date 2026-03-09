@@ -1,13 +1,20 @@
 import { Link } from "react-router-dom";
-import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft } from "lucide-react";
-import { useCart } from "@/context/CartContext";
-import ProductCard from "@/components/ProductCard";
-import { getBestSellers } from "@/data/products";
+import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft, ExternalLink, Loader2 } from "lucide-react";
+import { useCartStore } from "@/stores/cartStore";
 
 const Cart = () => {
-  const { items, updateQuantity, removeItem, subtotal, freeShippingThreshold, amountToFreeShipping } = useCart();
-  const suggestions = getBestSellers().filter(p => !items.find(i => i.product.id === p.id)).slice(0, 4);
+  const { items, updateQuantity, removeItem, isLoading, isSyncing, getCheckoutUrl } = useCartStore();
+  const subtotal = items.reduce((sum, i) => sum + (parseFloat(i.price.amount) * i.quantity), 0);
+  const freeShippingThreshold = 300;
+  const amountToFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
   const progressPercent = Math.min(100, (subtotal / freeShippingThreshold) * 100);
+
+  const handleCheckout = () => {
+    const checkoutUrl = getCheckoutUrl();
+    if (checkoutUrl) {
+      window.open(checkoutUrl, '_blank');
+    }
+  };
 
   return (
     <div className="py-8 md:py-12">
@@ -25,9 +32,7 @@ const Cart = () => {
           </div>
         ) : (
           <div className="grid lg:grid-cols-3 gap-8">
-            {/* Items */}
             <div className="lg:col-span-2 space-y-4">
-              {/* Free shipping bar */}
               <div className="p-4 bg-surface-elevated rounded-xl border border-border">
                 {amountToFreeShipping > 0 ? (
                   <>
@@ -43,40 +48,46 @@ const Cart = () => {
                 )}
               </div>
 
-              {/* Cart items */}
               <div className="border border-border rounded-xl overflow-hidden">
-                {items.map((item, i) => (
-                  <div key={item.product.id} className={`flex gap-4 p-4 ${i < items.length - 1 ? "border-b border-border" : ""}`}>
-                    <Link to={`/product/${item.product.slug}`} className="shrink-0">
-                      <img src={item.product.image} alt={item.product.title} className="w-20 h-20 object-cover rounded-lg bg-surface-elevated" />
-                    </Link>
-                    <div className="flex-1 min-w-0">
-                      <Link to={`/product/${item.product.slug}`} className="font-display font-semibold text-sm hover:text-primary transition-colors">
-                        {item.product.title}
-                      </Link>
-                      <p className="text-xs text-muted-foreground mt-0.5">{item.product.packSize}</p>
-                      <div className="flex items-center justify-between mt-3">
-                        <div className="flex items-center gap-2">
-                          <button onClick={() => updateQuantity(item.product.id, item.quantity - 1)} className="p-1.5 border border-border rounded hover:bg-muted transition-colors">
-                            <Minus className="h-3.5 w-3.5" />
-                          </button>
-                          <span className="w-8 text-center text-sm font-medium">{item.quantity}</span>
-                          <button onClick={() => updateQuantity(item.product.id, item.quantity + 1)} className="p-1.5 border border-border rounded hover:bg-muted transition-colors">
-                            <Plus className="h-3.5 w-3.5" />
-                          </button>
-                          <button onClick={() => removeItem(item.product.id)} className="ml-2 p-1.5 text-muted-foreground hover:text-destructive transition-colors">
-                            <Trash2 className="h-4 w-4" />
-                          </button>
+                {items.map((item, i) => {
+                  const image = item.product.node.images?.edges?.[0]?.node;
+                  const price = parseFloat(item.price.amount);
+                  return (
+                    <div key={item.variantId} className={`flex gap-4 p-4 ${i < items.length - 1 ? "border-b border-border" : ""}`}>
+                      <Link to={`/product/${item.product.node.handle}`} className="shrink-0">
+                        <div className="w-20 h-20 rounded-lg bg-surface-elevated overflow-hidden">
+                          {image && <img src={image.url} alt={image.altText || item.product.node.title} className="w-full h-full object-cover" />}
                         </div>
-                        <span className="font-display font-bold">${(item.product.price * item.quantity).toFixed(2)}</span>
+                      </Link>
+                      <div className="flex-1 min-w-0">
+                        <Link to={`/product/${item.product.node.handle}`} className="font-display font-semibold text-sm hover:text-primary transition-colors">
+                          {item.product.node.title}
+                        </Link>
+                        {item.variantTitle !== "Default Title" && (
+                          <p className="text-xs text-muted-foreground mt-0.5">{item.selectedOptions.map(o => o.value).join(' • ')}</p>
+                        )}
+                        <div className="flex items-center justify-between mt-3">
+                          <div className="flex items-center gap-2">
+                            <button onClick={() => updateQuantity(item.variantId, item.quantity - 1)} className="p-1.5 border border-border rounded hover:bg-muted transition-colors">
+                              <Minus className="h-3.5 w-3.5" />
+                            </button>
+                            <span className="w-8 text-center text-sm font-medium">{item.quantity}</span>
+                            <button onClick={() => updateQuantity(item.variantId, item.quantity + 1)} className="p-1.5 border border-border rounded hover:bg-muted transition-colors">
+                              <Plus className="h-3.5 w-3.5" />
+                            </button>
+                            <button onClick={() => removeItem(item.variantId)} className="ml-2 p-1.5 text-muted-foreground hover:text-destructive transition-colors">
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                          <span className="font-display font-bold">${(price * item.quantity).toFixed(2)}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
-            {/* Summary */}
             <div className="lg:col-span-1">
               <div className="sticky top-28 bg-surface-elevated rounded-xl border border-border p-6 space-y-4">
                 <h2 className="font-display font-bold text-lg">Order Summary</h2>
@@ -92,8 +103,16 @@ const Cart = () => {
                   <span className="font-display font-bold">Total</span>
                   <span className="font-display font-bold text-xl">${subtotal.toFixed(2)}</span>
                 </div>
-                <button className="w-full bg-primary text-primary-foreground py-3.5 rounded-lg font-medium hover:opacity-90 transition-opacity">
-                  Proceed to Checkout
+                <button
+                  onClick={handleCheckout}
+                  disabled={isLoading || isSyncing}
+                  className="w-full bg-primary text-primary-foreground py-3.5 rounded-lg font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+                >
+                  {isLoading || isSyncing ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <><ExternalLink className="h-4 w-4" /> Checkout with Shopify</>
+                  )}
                 </button>
                 <Link to="/shop" className="block text-center text-sm text-muted-foreground hover:text-foreground transition-colors">
                   Continue Shopping
@@ -104,18 +123,6 @@ const Cart = () => {
               </div>
             </div>
           </div>
-        )}
-
-        {/* Suggestions */}
-        {suggestions.length > 0 && items.length > 0 && (
-          <section className="mt-16 pt-8 border-t border-border">
-            <h2 className="font-display font-bold text-2xl mb-6">You May Also Like</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-              {suggestions.map(p => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
-          </section>
         )}
       </div>
     </div>
