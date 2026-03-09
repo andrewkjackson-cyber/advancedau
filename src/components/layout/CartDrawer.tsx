@@ -115,7 +115,7 @@ const CartDrawer = () => {
                 <Loader2 className="h-4 w-4 animate-spin mx-auto" />
               ) : (
                 <span className="flex items-center justify-center gap-2">
-                  <ExternalLink className="h-4 w-4" /> Checkout with Shopify
+                  <ExternalLink className="h-4 w-4" /> Checkout
                 </span>
               )}
             </button>
