@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import { Truck, FlaskConical, ShieldCheck, BadgeCheck, Star, ArrowRight, FileCheck } from "lucide-react";
+import { Truck, FlaskConical, ShieldCheck, BadgeCheck, Star, ArrowRight, FileCheck, Loader2 } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
-import { products } from "@/data/products";
-import ProductCard from "@/components/ProductCard";
+import { useShopifyProducts } from "@/hooks/useShopifyProducts";
+import ShopifyProductCard from "@/components/ShopifyProductCard";
 
 const trustFeatures = [
   { icon: Truck, title: "Fast AU Shipping", desc: "Express delivery Australia-wide" },
@@ -18,13 +18,7 @@ const testimonials = [
 ];
 
 const Home = () => {
-  const featuredSlugs = [
-    "retatrutide-10mg", "ghk-cu-50mg", "melanotan-ii-10mg",
-    "ghk-cu-serum", "ahk-cu-serum", "ahk-cu-100mg",
-  ];
-  const featuredProducts = featuredSlugs
-    .map(slug => products.find(p => p.slug === slug))
-    .filter(Boolean) as typeof products;
+  const { data: products = [], isLoading } = useShopifyProducts(6);
 
   return (
     <>
@@ -83,18 +77,28 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Best Sellers */}
+      {/* Products */}
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
-            <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Most Popular</h2>
-            <p className="text-muted-foreground max-w-md mx-auto">Our most popular research-grade peptides and serums.</p>
+            <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Our Products</h2>
+            <p className="text-muted-foreground max-w-md mx-auto">Research-grade peptides and serums.</p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6">
-            {featuredProducts.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
+          {isLoading ? (
+            <div className="flex justify-center py-12">
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            </div>
+          ) : products.length > 0 ? (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6">
+              {products.map((p) => (
+                <ShopifyProductCard key={p.node.id} product={p} />
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12">
+              <p className="text-muted-foreground">No products yet. Products will appear here once added to the store.</p>
+            </div>
+          )}
           <div className="text-center mt-10">
             <Link
               to="/shop"
@@ -142,7 +146,7 @@ const Home = () => {
                 Full Transparency. Every Batch.
               </h2>
               <p className="text-primary-foreground/70 leading-relaxed mb-6">
-                Every product we ship comes with a Certificate of Analysis confirming purity, identity, and composition. Browse our COA library to verify any batch before you order.
+                Every product we ship comes with a Certificate of Analysis confirming purity, identity, and composition.
               </p>
               <Link
                 to="/certificate-of-analysis"
