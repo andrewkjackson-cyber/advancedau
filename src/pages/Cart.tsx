@@ -111,7 +111,7 @@ const Cart = () => {
                   {isLoading || isSyncing ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <><ExternalLink className="h-4 w-4" /> Checkout with Shopify</>
+                    <><ExternalLink className="h-4 w-4" /> Checkout</>
                   )}
                 </button>
                 <Link to="/shop" className="block text-center text-sm text-muted-foreground hover:text-foreground transition-colors">
