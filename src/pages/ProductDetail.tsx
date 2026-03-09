@@ -1,19 +1,29 @@
 import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
-import { ChevronRight, Minus, Plus, ShoppingCart, Zap, FlaskConical, Truck, FileCheck, ChevronDown, Droplets } from "lucide-react";
-import { getProductBySlug, getBestSellers, products } from "@/data/products";
-import { useCart } from "@/context/CartContext";
-import ProductCard from "@/components/ProductCard";
+import { ChevronRight, Minus, Plus, ShoppingCart, FlaskConical, Truck, ChevronDown, Loader2 } from "lucide-react";
+import { useShopifyProduct, useShopifyProducts } from "@/hooks/useShopifyProducts";
+import { useCartStore } from "@/stores/cartStore";
+import ShopifyProductCard from "@/components/ShopifyProductCard";
 
 const ProductDetail = () => {
   const { slug } = useParams<{ slug: string }>();
-  const product = getProductBySlug(slug || "");
-  const { addItem } = useCart();
+  const { data: product, isLoading, error } = useShopifyProduct(slug || "");
+  const { data: allProducts = [] } = useShopifyProducts(8);
+  const addItem = useCartStore(state => state.addItem);
+  const cartLoading = useCartStore(state => state.isLoading);
   const [quantity, setQuantity] = useState(1);
-  const [addBacWater, setAddBacWater] = useState(false);
+  const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const [openAccordion, setOpenAccordion] = useState<string | null>("description");
 
-  if (!product) {
+  if (isLoading) {
+    return (
+      <div className="container mx-auto px-4 py-20 flex justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (error || !product) {
     return (
       <div className="container mx-auto px-4 py-20 text-center">
         <h1 className="font-display font-bold text-2xl mb-4">Product Not Found</h1>
@@ -22,23 +32,33 @@ const ProductDetail = () => {
     );
   }
 
-  const discount = product.compareAtPrice
-    ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
-    : 0;
+  const variant = product.variants.edges[selectedVariantIdx]?.node;
+  const image = product.images.edges[0]?.node;
+  const price = variant ? parseFloat(variant.price.amount) : 0;
+  const compareAtPrice = variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : 0;
+  const discount = compareAtPrice > price ? Math.round(((compareAtPrice - price) / compareAtPrice) * 100) : 0;
+  const available = variant?.availableForSale ?? false;
+  const currency = variant?.price.currencyCode || 'AUD';
+  const related = allProducts.filter(p => p.node.handle !== product.handle).slice(0, 4);
 
-  const related = getBestSellers().filter(p => p.id !== product.id).slice(0, 4);
-  const bacWater = products.find(p => p.slug === "bac-water-10ml");
-  const isPeptide = product.category === "Peptides" || product.category === "Research Compounds" || product.category === "Bundles";
+  const handleAddToCart = async () => {
+    if (!variant) return;
+    await addItem({
+      product: { node: product },
+      variantId: variant.id,
+      variantTitle: variant.title,
+      price: variant.price,
+      quantity,
+      selectedOptions: variant.selectedOptions || [],
+    });
+  };
 
   const toggleAccordion = (id: string) => {
     setOpenAccordion(prev => prev === id ? null : id);
   };
 
   const accordions = [
-    { id: "description", title: "Description", content: product.description },
-    { id: "specifications", title: "Specifications", content: product.specifications },
-    { id: "coa", title: "COA / Batch Info", content: `Batch Reference: ${product.batchRef}\n\nCertificates of Analysis are available for download on our COA page. Each batch is independently tested for purity and identity.` },
-    { id: "shipping", title: "Shipping & Storage", content: `${product.shippingNotes}\n\nStorage: ${product.storage}` },
+    { id: "description", title: "Description", content: product.description || "No description available." },
   ];
 
   return (
@@ -53,103 +73,115 @@ const ProductDetail = () => {
           <span className="text-foreground font-medium truncate">{product.title}</span>
         </nav>
 
-        {/* Product */}
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-16">
           {/* Image */}
           <div className="relative">
             <div className="aspect-square rounded-xl overflow-hidden bg-surface-elevated border border-border">
-              <img src={product.image} alt={product.title} className="w-full h-full object-cover" />
+              {image ? (
+                <img src={image.url} alt={image.altText || product.title} className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-muted-foreground">No Image</div>
+              )}
             </div>
             {discount > 0 && (
               <span className="absolute top-4 left-4 bg-destructive text-destructive-foreground text-sm font-bold px-3 py-1.5 rounded-lg">
                 {discount}% OFF
               </span>
             )}
+            {/* Thumbnail gallery */}
+            {product.images.edges.length > 1 && (
+              <div className="flex gap-2 mt-4 overflow-x-auto">
+                {product.images.edges.map((img, i) => (
+                  <button key={i} className="w-16 h-16 rounded-lg overflow-hidden border border-border shrink-0 hover:border-primary transition-colors">
+                    <img src={img.node.url} alt={img.node.altText || ""} className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Info */}
           <div>
-            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">SKU: {product.sku}</p>
             <h1 className="font-display font-bold text-2xl md:text-3xl mb-3">{product.title}</h1>
-            <p className="text-muted-foreground mb-4">{product.summary}</p>
 
             {/* Price */}
             <div className="flex items-baseline gap-3 mb-4">
-              <span className="font-display font-bold text-3xl">${product.price.toFixed(2)}</span>
-              {product.compareAtPrice && (
-                <span className="text-lg text-muted-foreground line-through">${product.compareAtPrice.toFixed(2)}</span>
-              )}
+              <span className="font-display font-bold text-3xl">
+                {currency === 'AUD' ? '$' : currency} {price.toFixed(2)}
+              </span>
               {discount > 0 && (
-                <span className="text-sm font-medium text-destructive">Save {discount}%</span>
+                <>
+                  <span className="text-lg text-muted-foreground line-through">${compareAtPrice.toFixed(2)}</span>
+                  <span className="text-sm font-medium text-destructive">Save {discount}%</span>
+                </>
               )}
             </div>
 
             {/* Stock */}
             <div className="flex items-center gap-2 mb-6">
-              <div className={`w-2 h-2 rounded-full ${product.inStock ? "bg-success" : "bg-destructive"}`} />
-              <span className="text-sm font-medium">{product.inStock ? "In Stock" : "Out of Stock"}</span>
+              <div className={`w-2 h-2 rounded-full ${available ? "bg-success" : "bg-destructive"}`} />
+              <span className="text-sm font-medium">{available ? "In Stock" : "Out of Stock"}</span>
             </div>
 
-            {/* Key info */}
-            {product.purity && (
-              <div className="flex items-center gap-3 p-3 bg-teal-muted rounded-lg mb-4">
-                <FlaskConical className="h-5 w-5 text-primary shrink-0" />
-                <span className="text-sm font-medium">Verified Purity: {product.purity}</span>
+            {/* Variant selector */}
+            {product.variants.edges.length > 1 && (
+              <div className="mb-6">
+                {product.options.map((option) => (
+                  <div key={option.name} className="mb-3">
+                    <label className="text-sm font-medium mb-2 block">{option.name}</label>
+                    <div className="flex flex-wrap gap-2">
+                      {option.values.map((value) => {
+                        const variantIdx = product.variants.edges.findIndex(v =>
+                          v.node.selectedOptions.some(o => o.name === option.name && o.value === value)
+                        );
+                        return (
+                          <button
+                            key={value}
+                            onClick={() => setSelectedVariantIdx(variantIdx >= 0 ? variantIdx : 0)}
+                            className={`px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${
+                              selectedVariantIdx === variantIdx
+                                ? "border-primary bg-primary text-primary-foreground"
+                                : "border-border hover:border-primary"
+                            }`}
+                          >
+                            {value}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
               </div>
             )}
 
             {/* Quantity & ATC */}
-            {product.inStock && (
+            {available && (
               <div className="space-y-3 mb-6">
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-medium">Qty:</span>
                   <div className="flex items-center border border-border rounded-lg">
-                    <button
-                      onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                      className="p-2.5 hover:bg-muted transition-colors"
-                    >
+                    <button onClick={() => setQuantity(q => Math.max(1, q - 1))} className="p-2.5 hover:bg-muted transition-colors">
                       <Minus className="h-4 w-4" />
                     </button>
                     <span className="w-12 text-center font-medium">{quantity}</span>
-                    <button
-                      onClick={() => setQuantity(q => q + 1)}
-                      className="p-2.5 hover:bg-muted transition-colors"
-                    >
+                    <button onClick={() => setQuantity(q => q + 1)} className="p-2.5 hover:bg-muted transition-colors">
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
 
-                {/* BAC Water add-on */}
-                {isPeptide && bacWater && product.slug !== "bac-water-10ml" && (
-                  <label className="flex items-center gap-3 p-3 rounded-lg border border-border cursor-pointer hover:bg-surface-elevated transition-colors">
-                    <input
-                      type="checkbox"
-                      checked={addBacWater}
-                      onChange={(e) => setAddBacWater(e.target.checked)}
-                      className="h-4 w-4 rounded border-border text-primary focus:ring-primary"
-                    />
-                    <Droplets className="h-5 w-5 text-teal-light shrink-0" />
-                    <div className="flex-1">
-                      <span className="text-sm font-medium">Add BAC Water 10ml</span>
-                      <span className="text-xs text-muted-foreground block">For reconstitution</span>
-                    </div>
-                    <span className="text-sm font-semibold">${bacWater.price.toFixed(2)}</span>
-                  </label>
-                )}
-
                 <button
-                  onClick={() => {
-                    addItem(product, quantity);
-                    if (addBacWater && bacWater) addItem(bacWater, quantity);
-                  }}
-                  className="w-full bg-primary text-primary-foreground py-3.5 rounded-lg font-medium flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+                  onClick={handleAddToCart}
+                  disabled={cartLoading}
+                  className="w-full bg-primary text-primary-foreground py-3.5 rounded-lg font-medium flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50"
                 >
-                  <ShoppingCart className="h-5 w-5" /> Add to Cart — $
-                  {((product.price + (addBacWater && bacWater ? bacWater.price : 0)) * quantity).toFixed(2)}
-                </button>
-                <button className="w-full border border-border py-3 rounded-lg font-medium flex items-center justify-center gap-2 hover:bg-muted transition-colors text-sm">
-                  <Zap className="h-4 w-4" /> Buy Now
+                  {cartLoading ? (
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                  ) : (
+                    <>
+                      <ShoppingCart className="h-5 w-5" /> Add to Cart — {currency === 'AUD' ? '$' : currency}{(price * quantity).toFixed(2)}
+                    </>
+                  )}
                 </button>
               </div>
             )}
@@ -158,11 +190,10 @@ const ProductDetail = () => {
             <div className="p-3 bg-surface-elevated rounded-lg border border-border mb-6">
               <p className="text-xs text-muted-foreground flex items-start gap-2">
                 <FlaskConical className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
-                <span><strong>Research Use Only.</strong> This product is not intended for human consumption, therapeutic, diagnostic, or veterinary use.</span>
+                <span><strong>Research Use Only.</strong> This product is not intended for human consumption.</span>
               </p>
             </div>
 
-            {/* Shipping note */}
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Truck className="h-4 w-4" />
               Free shipping on orders over $300
@@ -196,7 +227,7 @@ const ProductDetail = () => {
             <h2 className="font-display font-bold text-2xl mb-6">You May Also Like</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
               {related.map(p => (
-                <ProductCard key={p.id} product={p} />
+                <ShopifyProductCard key={p.node.id} product={p} />
               ))}
             </div>
           </section>
@@ -204,17 +235,20 @@ const ProductDetail = () => {
       </div>
 
       {/* Mobile sticky ATC */}
-      {product.inStock && (
+      {available && (
         <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border p-4 md:hidden z-40">
           <button
-            onClick={() => {
-              addItem(product, quantity);
-              if (addBacWater && bacWater) addItem(bacWater, quantity);
-            }}
-            className="w-full bg-primary text-primary-foreground py-3.5 rounded-lg font-medium flex items-center justify-center gap-2"
+            onClick={handleAddToCart}
+            disabled={cartLoading}
+            className="w-full bg-primary text-primary-foreground py-3.5 rounded-lg font-medium flex items-center justify-center gap-2 disabled:opacity-50"
           >
-            <ShoppingCart className="h-5 w-5" /> Add to Cart — $
-            {((product.price + (addBacWater && bacWater ? bacWater.price : 0)) * quantity).toFixed(2)}
+            {cartLoading ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : (
+              <>
+                <ShoppingCart className="h-5 w-5" /> Add to Cart — {currency === 'AUD' ? '$' : currency}{(price * quantity).toFixed(2)}
+              </>
+            )}
           </button>
         </div>
       )}

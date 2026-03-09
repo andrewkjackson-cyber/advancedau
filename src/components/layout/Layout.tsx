@@ -4,6 +4,7 @@ import AnnouncementBar from "./AnnouncementBar";
 import Header from "./Header";
 import Footer from "./Footer";
 import CartDrawer from "./CartDrawer";
+import { useCartSync } from "@/hooks/useCartSync";
 
 interface LayoutProps {
   children: ReactNode;
@@ -12,6 +13,8 @@ interface LayoutProps {
 const Layout = ({ children }: LayoutProps) => {
   const { pathname } = useLocation();
   const [isVisible, setIsVisible] = useState(true);
+
+  useCartSync();
 
   useEffect(() => {
     setIsVisible(false);
