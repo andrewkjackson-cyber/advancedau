@@ -1,9 +1,12 @@
 import { useState, useMemo } from "react";
-import { SlidersHorizontal, ArrowUpDown, Loader2, PackageX } from "lucide-react";
+import { ArrowUpDown, Loader2, PackageX, Clock } from "lucide-react";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
+import { getComingSoonProducts } from "@/data/products";
 
 type SortOption = "default" | "price-asc" | "price-desc" | "name-asc";
+
+const comingSoonProducts = getComingSoonProducts();
 
 const Shop = () => {
   const [sort, setSort] = useState<SortOption>("default");
@@ -55,10 +58,36 @@ const Shop = () => {
           </div>
         ) : sorted.length > 0 ? (
           <>
-            <p className="text-sm text-muted-foreground mb-6">{sorted.length} products</p>
+            <p className="text-sm text-muted-foreground mb-6">{sorted.length + comingSoonProducts.length} products</p>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
               {sorted.map(p => (
                 <ShopifyProductCard key={p.node.id} product={p} />
+              ))}
+              {/* Coming Soon Products */}
+              {comingSoonProducts.map(p => (
+                <div key={p.id} className="group bg-card rounded-xl border border-border overflow-hidden opacity-60 grayscale">
+                  <div className="relative block aspect-square overflow-hidden bg-surface-elevated">
+                    <img
+                      src={p.image}
+                      alt={p.title}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-foreground/40 flex items-center justify-center">
+                      <span className="bg-muted text-muted-foreground text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2">
+                        <Clock className="h-4 w-4" />
+                        Coming Soon
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-display font-semibold text-sm mb-1 line-clamp-2">
+                      {p.title}
+                    </h3>
+                    <p className="text-xs text-muted-foreground mb-3">{p.packSize}</p>
+                    <span className="font-display font-medium text-sm text-muted-foreground">Price TBD</span>
+                  </div>
+                </div>
               ))}
             </div>
           </>
