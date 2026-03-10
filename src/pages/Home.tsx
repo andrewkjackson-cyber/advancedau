@@ -38,7 +38,7 @@ const Home = () => {
       <section className="relative min-h-[70vh] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <img src={heroBg} alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/70 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/85 via-40% to-transparent" />
         </div>
         <div className="container mx-auto px-4 relative z-10 py-20">
           <div className="max-w-xl">
