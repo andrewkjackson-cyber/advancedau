@@ -12,9 +12,21 @@ const trustFeatures = [
 ];
 
 const testimonials = [
-  { name: "Dr. R. Mitchell", role: "Research Scientist", text: "Consistently high purity across all batches. The COAs are thorough and the shipping is always prompt." },
-  { name: "Lab Solutions Pty Ltd", role: "Research Laboratory", text: "Reliable supplier with excellent quality control. We've been ordering regularly for over a year." },
-  { name: "A. Chen", role: "PhD Candidate", text: "Best peptide supplier in Australia. Fast shipping, great communication, and verified products." },
+  {
+    name: "Dr. R. Mitchell",
+    role: "Research Scientist",
+    text: "Consistently high purity across all batches. The COAs are thorough and the shipping is always prompt.",
+  },
+  {
+    name: "Lab Solutions Pty Ltd",
+    role: "Research Laboratory",
+    text: "Reliable supplier with excellent quality control. We've been ordering regularly for over a year.",
+  },
+  {
+    name: "A. Chen",
+    role: "PhD Candidate",
+    text: "Best peptide supplier in Australia. Fast shipping, great communication, and verified products.",
+  },
 ];
 
 const Home = () => {
@@ -34,11 +46,11 @@ const Home = () => {
               Research-Grade Quality
             </span>
             <h1 className="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-primary-foreground leading-tight mb-6">
-              Premium Peptides for{" "}
-              <span className="text-teal-light">Advanced Research</span>
+              Premium Peptides for <span className="text-teal-light">Advanced Research</span>
             </h1>
             <p className="text-primary-foreground/80 text-lg mb-8 leading-relaxed">
-              Lab-tested, verified purity. Trusted by researchers across Australia. Every product backed by a Certificate of Analysis.
+              Lab-tested, verified purity. Trusted by researchers across Australia. Every product backed by a
+              Certificate of Analysis.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
@@ -81,7 +93,7 @@ const Home = () => {
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
-            <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Our Products</h2>
+            <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Most Popular</h2>
             <p className="text-muted-foreground max-w-md mx-auto">Research-grade peptides and serums.</p>
           </div>
           {isLoading ? (
@@ -96,14 +108,13 @@ const Home = () => {
             </div>
           ) : (
             <div className="text-center py-12">
-              <p className="text-muted-foreground">No products yet. Products will appear here once added to the store.</p>
+              <p className="text-muted-foreground">
+                No products yet. Products will appear here once added to the store.
+              </p>
             </div>
           )}
           <div className="text-center mt-10">
-            <Link
-              to="/shop"
-              className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
-            >
+            <Link to="/shop" className="inline-flex items-center gap-2 text-primary font-medium hover:underline">
               View All Products <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -121,11 +132,26 @@ const Home = () => {
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { title: "Verified Purity", desc: "Every batch undergoes rigorous HPLC testing. Results published in our COA library for full transparency.", icon: FlaskConical },
-              { title: "Australian Owned & Operated", desc: "Local team, local support, and fast Australia-wide shipping with proper cold-chain packaging.", icon: BadgeCheck },
-              { title: "Research-First Approach", desc: "We supply exclusively for scientific research. All products meet strict quality and documentation standards.", icon: FileCheck },
+              {
+                title: "Verified Purity",
+                desc: "Every batch undergoes rigorous HPLC testing. Results published in our COA library for full transparency.",
+                icon: FlaskConical,
+              },
+              {
+                title: "Australian Owned & Operated",
+                desc: "Local team, local support, and fast Australia-wide shipping with proper cold-chain packaging.",
+                icon: BadgeCheck,
+              },
+              {
+                title: "Research-First Approach",
+                desc: "We supply exclusively for scientific research. All products meet strict quality and documentation standards.",
+                icon: FileCheck,
+              },
             ].map((item) => (
-              <div key={item.title} className="bg-background rounded-xl p-8 border border-border hover:shadow-md transition-shadow">
+              <div
+                key={item.title}
+                className="bg-background rounded-xl p-8 border border-border hover:shadow-md transition-shadow"
+              >
                 <div className="w-12 h-12 bg-teal-muted rounded-xl flex items-center justify-center mb-5">
                   <item.icon className="h-6 w-6 text-primary" />
                 </div>
