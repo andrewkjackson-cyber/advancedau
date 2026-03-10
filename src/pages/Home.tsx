@@ -5,29 +5,29 @@ import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
 
 const trustFeatures = [
-  { icon: Truck, title: "Fast AU Shipping", desc: "Express delivery Australia-wide" },
-  { icon: FlaskConical, title: "Lab-Tested Purity", desc: "HPLC verified, COA backed" },
-  { icon: BadgeCheck, title: "Australian Owned", desc: "Local team, local support" },
-  { icon: ShieldCheck, title: "Secure Payment", desc: "Encrypted, safe checkout" },
-];
+{ icon: Truck, title: "Fast AU Shipping", desc: "Express delivery Australia-wide" },
+{ icon: FlaskConical, title: "Lab-Tested Purity", desc: "HPLC verified, COA backed" },
+{ icon: BadgeCheck, title: "Australian Owned", desc: "Local team, local support" },
+{ icon: ShieldCheck, title: "Secure Payment", desc: "Encrypted, safe checkout" }];
+
 
 const testimonials = [
-  {
-    name: "Dr. R. Mitchell",
-    role: "Research Scientist",
-    text: "Consistently high purity across all batches. The COAs are thorough and the shipping is always prompt.",
-  },
-  {
-    name: "Lab Solutions Pty Ltd",
-    role: "Research Laboratory",
-    text: "Reliable supplier with excellent quality control. We've been ordering regularly for over a year.",
-  },
-  {
-    name: "A. Chen",
-    role: "PhD Candidate",
-    text: "Best peptide supplier in Australia. Fast shipping, great communication, and verified products.",
-  },
-];
+{
+  name: "Dr. R. Mitchell",
+  role: "Research Scientist",
+  text: "Consistently high purity across all batches. The COAs are thorough and the shipping is always prompt."
+},
+{
+  name: "Lab Solutions Pty Ltd",
+  role: "Research Laboratory",
+  text: "Reliable supplier with excellent quality control. We've been ordering regularly for over a year."
+},
+{
+  name: "A. Chen",
+  role: "PhD Candidate",
+  text: "Best peptide supplier in Australia. Fast shipping, great communication, and verified products."
+}];
+
 
 const Home = () => {
   const { data: products = [], isLoading } = useShopifyProducts(6);
@@ -55,14 +55,14 @@ const Home = () => {
             <div className="flex flex-wrap gap-4">
               <Link
                 to="/shop"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:opacity-90 transition-opacity"
-              >
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:opacity-90 transition-opacity">
+                
                 Shop Now <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/certificate-of-analysis"
-                className="inline-flex items-center gap-2 border border-primary-foreground/30 text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:bg-primary-foreground/10 transition-colors"
-              >
+                className="inline-flex items-center gap-2 border border-primary-foreground/30 text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:bg-primary-foreground/10 transition-colors">
+                
                 <FileCheck className="h-4 w-4" /> View COAs
               </Link>
             </div>
@@ -74,8 +74,8 @@ const Home = () => {
       <section className="py-12 bg-surface-elevated border-b border-border">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-            {trustFeatures.map((f) => (
-              <div key={f.title} className="flex flex-col items-center text-center gap-3">
+            {trustFeatures.map((f) =>
+            <div key={f.title} className="flex flex-col items-center text-center gap-3">
                 <div className="w-12 h-12 bg-teal-muted rounded-xl flex items-center justify-center">
                   <f.icon className="h-6 w-6 text-primary" />
                 </div>
@@ -84,7 +84,7 @@ const Home = () => {
                   <p className="text-xs text-muted-foreground mt-0.5">{f.desc}</p>
                 </div>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -93,26 +93,26 @@ const Home = () => {
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
-            <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Most Popular</h2>
+            <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Our Products</h2>
             <p className="text-muted-foreground max-w-md mx-auto">Research-grade peptides and serums.</p>
           </div>
-          {isLoading ? (
-            <div className="flex justify-center py-12">
+          {isLoading ?
+          <div className="flex justify-center py-12">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
-            </div>
-          ) : products.length > 0 ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6">
-              {products.map((p) => (
-                <ShopifyProductCard key={p.node.id} product={p} />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-12">
+            </div> :
+          products.length > 0 ?
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6">
+              {products.map((p) =>
+            <ShopifyProductCard key={p.node.id} product={p} />
+            )}
+            </div> :
+
+          <div className="text-center py-12">
               <p className="text-muted-foreground">
                 No products yet. Products will appear here once added to the store.
               </p>
             </div>
-          )}
+          }
           <div className="text-center mt-10">
             <Link to="/shop" className="inline-flex items-center gap-2 text-primary font-medium hover:underline">
               View All Products <ArrowRight className="h-4 w-4" />
@@ -132,33 +132,33 @@ const Home = () => {
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              {
-                title: "Verified Purity",
-                desc: "Every batch undergoes rigorous HPLC testing. Results published in our COA library for full transparency.",
-                icon: FlaskConical,
-              },
-              {
-                title: "Australian Owned & Operated",
-                desc: "Local team, local support, and fast Australia-wide shipping with proper cold-chain packaging.",
-                icon: BadgeCheck,
-              },
-              {
-                title: "Research-First Approach",
-                desc: "We supply exclusively for scientific research. All products meet strict quality and documentation standards.",
-                icon: FileCheck,
-              },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="bg-background rounded-xl p-8 border border-border hover:shadow-md transition-shadow"
-              >
+            {
+              title: "Verified Purity",
+              desc: "Every batch undergoes rigorous HPLC testing. Results published in our COA library for full transparency.",
+              icon: FlaskConical
+            },
+            {
+              title: "Australian Owned & Operated",
+              desc: "Local team, local support, and fast Australia-wide shipping with proper cold-chain packaging.",
+              icon: BadgeCheck
+            },
+            {
+              title: "Research-First Approach",
+              desc: "We supply exclusively for scientific research. All products meet strict quality and documentation standards.",
+              icon: FileCheck
+            }].
+            map((item) =>
+            <div
+              key={item.title}
+              className="bg-background rounded-xl p-8 border border-border hover:shadow-md transition-shadow">
+              
                 <div className="w-12 h-12 bg-teal-muted rounded-xl flex items-center justify-center mb-5">
                   <item.icon className="h-6 w-6 text-primary" />
                 </div>
                 <h3 className="font-display font-bold text-lg mb-2">{item.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -176,8 +176,8 @@ const Home = () => {
               </p>
               <Link
                 to="/certificate-of-analysis"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity"
-              >
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity">
+                
                 <FileCheck className="h-4 w-4" /> Browse COA Library
               </Link>
             </div>
@@ -200,12 +200,12 @@ const Home = () => {
             <p className="text-muted-foreground">What our customers say about us.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((t) => (
-              <div key={t.name} className="bg-background rounded-xl p-6 border border-border">
+            {testimonials.map((t) =>
+            <div key={t.name} className="bg-background rounded-xl p-6 border border-border">
                 <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-gold text-gold" />
-                  ))}
+                  {[...Array(5)].map((_, i) =>
+                <Star key={i} className="h-4 w-4 fill-gold text-gold" />
+                )}
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">"{t.text}"</p>
                 <div>
@@ -213,7 +213,7 @@ const Home = () => {
                   <p className="text-xs text-muted-foreground">{t.role}</p>
                 </div>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -227,14 +227,14 @@ const Home = () => {
           </p>
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-10 py-4 rounded-lg font-medium text-lg hover:opacity-90 transition-opacity"
-          >
+            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-10 py-4 rounded-lg font-medium text-lg hover:opacity-90 transition-opacity">
+            
             Shop All Products <ArrowRight className="h-5 w-5" />
           </Link>
         </div>
       </section>
-    </>
-  );
+    </>);
+
 };
 
 export default Home;
