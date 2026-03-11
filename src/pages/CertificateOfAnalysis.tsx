@@ -159,13 +159,16 @@ const CertificateOfAnalysis = () => {
           >
             <X className="h-6 w-6" />
           </button>
-          <img
-            src={lightboxImage.src}
-            alt={`COA - ${lightboxImage.product}`}
-            className="max-h-[90vh] max-w-full rounded-lg shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
+          <div className="relative inline-block" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={lightboxImage.src}
+              alt={`COA - ${lightboxImage.product}`}
+              className="max-h-[90vh] max-w-full rounded-lg shadow-2xl"
+            />
+            {/* Redaction bars over Client and Manufacturer fields */}
+            <div className="absolute bg-foreground" style={{ top: '24.5%', left: '22%', width: '50%', height: '2.8%' }} />
+            <div className="absolute bg-foreground" style={{ top: '30.5%', left: '22%', width: '50%', height: '2.8%' }} />
+          </div>
       )}
     </div>
   );
