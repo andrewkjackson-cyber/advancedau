@@ -169,8 +169,8 @@ const CertificateOfAnalysis = () => {
             <div className="absolute bg-foreground" style={{ top: '24.5%', left: '22%', width: '50%', height: '2.8%' }} />
             <div className="absolute bg-foreground" style={{ top: '30.5%', left: '22%', width: '50%', height: '2.8%' }} />
           </div>
+        </div>
       )}
-    </div>
   );
 };
 
