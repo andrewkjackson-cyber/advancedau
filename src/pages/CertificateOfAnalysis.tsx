@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, FileCheck, FlaskConical, ExternalLink, X, ZoomIn } from "lucide-react";
+import { Search, FileCheck, FlaskConical, X, ZoomIn } from "lucide-react";
 
 interface COAEntry {
   id: string;
@@ -114,22 +114,12 @@ const CertificateOfAnalysis = () => {
                 </div>
               )}
               <div className="p-4 border-t border-border">
-                <div className="flex items-center justify-between mb-2">
-                  <div>
-                    <h3 className="font-display font-semibold text-sm">{entry.product}</h3>
-                    <p className="text-xs text-muted-foreground">
-                      {entry.packSize} {entry.purity ? `· ${entry.purity}` : ""}
-                    </p>
-                  </div>
+                <div>
+                  <h3 className="font-display font-semibold text-sm">{entry.product}</h3>
+                  <p className="text-xs text-muted-foreground">
+                    {entry.packSize} {entry.purity ? `· ${entry.purity}` : ""}
+                  </p>
                 </div>
-                <a
-                  href={entry.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-2 border border-border rounded-lg text-xs font-medium hover:bg-muted transition-colors"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" /> Verify on Janoshik
-                </a>
               </div>
             </div>
           ))}
