@@ -32,6 +32,17 @@ const testimonials = [
 const Home = () => {
   const { data: products = [], isLoading } = useShopifyProducts(6);
 
+  // Reorder: Reta, GHK-Cu, GHK Serum, Melanotan II first
+  const priorityHandles = ['retatrutide-10mg', 'ghk-cu-50mg', 'ghk-cu-serum-30ml', 'melanotan-ii-10mg'];
+  const orderedProducts = useMemo(() => {
+    if (!products.length) return products;
+    const priority = priorityHandles
+      .map(h => products.find(p => p.node.handle === h))
+      .filter(Boolean) as typeof products;
+    const rest = products.filter(p => !priorityHandles.includes(p.node.handle));
+    return [...priority, ...rest];
+  }, [products]);
+
   return (
     <>
       {/* Hero */}

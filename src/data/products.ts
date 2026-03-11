@@ -686,7 +686,7 @@ export const products: Product[] = [
     slug: "klow-stack-80mg",
     sku: "APA-KLOW-80",
     summary: "Research peptide stack bundle.",
-    price: 0,
+    price: 199,
     image: "/images/products/klow-stack-80mg.jpeg",
     images: ["/images/products/klow-stack-80mg.jpeg"],
     category: "Bundles",
