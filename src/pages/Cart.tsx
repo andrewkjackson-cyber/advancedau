@@ -5,7 +5,11 @@ import { useCartStore } from "@/stores/cartStore";
 const Cart = () => {
   const { items, updateQuantity, removeItem, isLoading, isSyncing, getCheckoutUrl } = useCartStore();
   const subtotal = items.reduce((sum, i) => sum + (parseFloat(i.price.amount) * i.quantity), 0);
-  const total = subtotal;
+  const freeShippingThreshold = 300;
+  const shippingCost = 12.99;
+  const amountToFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
+  const progressPercent = Math.min(100, (subtotal / freeShippingThreshold) * 100);
+  const total = subtotal + (amountToFreeShipping > 0 ? shippingCost : 0);
 
   const handleCheckout = () => {
     const checkoutUrl = getCheckoutUrl();
@@ -32,7 +36,18 @@ const Cart = () => {
           <div className="grid lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 space-y-4">
               <div className="p-4 bg-surface-elevated rounded-xl border border-border">
-                <p className="text-sm text-success font-medium">🎉 Free shipping on all orders!</p>
+                {amountToFreeShipping > 0 ? (
+                  <>
+                    <p className="text-sm text-muted-foreground mb-2">
+                      Add <span className="font-semibold text-foreground">${amountToFreeShipping.toFixed(2)}</span> more for free shipping
+                    </p>
+                    <div className="h-2 bg-border rounded-full overflow-hidden">
+                      <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${progressPercent}%` }} />
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-sm text-success font-medium">🎉 You qualify for free shipping!</p>
+                )}
               </div>
 
               <div className="border border-border rounded-xl overflow-hidden">
@@ -84,7 +99,7 @@ const Cart = () => {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Shipping</span>
-                  <span className="font-medium text-success">Free</span>
+                  <span className="font-medium">{amountToFreeShipping <= 0 ? "Free" : `$${shippingCost.toFixed(2)}`}</span>
                 </div>
                 <div className="border-t border-border pt-4 flex justify-between">
                   <span className="font-display font-bold">Total</span>

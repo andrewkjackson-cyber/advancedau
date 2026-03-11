@@ -28,7 +28,7 @@ const Shop = () => {
         <div className="mb-8">
           <h1 className="font-display font-bold text-3xl md:text-4xl mb-2">Shop All Products</h1>
           <p className="text-muted-foreground">
-            Research-grade peptides and compounds. Free shipping on all orders.
+            Research-grade peptides and compounds. Free shipping on orders over $300.
           </p>
         </div>
 

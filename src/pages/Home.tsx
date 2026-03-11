@@ -6,7 +6,7 @@ import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
 
 const trustFeatures = [
-{ icon: Truck, title: "Free AU Shipping", desc: "Free delivery Australia-wide" },
+{ icon: Truck, title: "Fast AU Shipping", desc: "Express delivery Australia-wide" },
 { icon: FlaskConical, title: "Lab-Tested Purity", desc: "HPLC verified, COA backed" },
 { icon: BadgeCheck, title: "Australian Owned", desc: "Local team, local support" },
 { icon: ShieldCheck, title: "Secure Payment", desc: "Encrypted, safe checkout" }];
@@ -174,7 +174,7 @@ const Home = () => {
             },
             {
               title: "Australian Owned & Operated",
-              desc: "Local team, local support, and free Australia-wide shipping with proper cold-chain packaging.",
+              desc: "Local team, local support, and fast Australia-wide shipping with proper cold-chain packaging.",
               icon: BadgeCheck
             },
             {

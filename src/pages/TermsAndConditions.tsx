@@ -27,7 +27,7 @@ const TermsAndConditions = () => (
 
         <section>
           <h2 className="font-display font-bold text-xl text-foreground mb-3">5. Shipping & Delivery</h2>
-          <p>We ship Australia-wide using express courier services. Delivery times are estimates only. Free shipping is available on all orders.</p>
+          <p>We ship Australia-wide using express courier services. Delivery times are estimates only. Free shipping is available on orders over $300 AUD.</p>
         </section>
 
         <section>

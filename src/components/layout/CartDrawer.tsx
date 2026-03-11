@@ -11,7 +11,9 @@ const CartDrawer = () => {
 
   const subtotal = items.reduce((sum, i) => sum + (parseFloat(i.price.amount) * i.quantity), 0);
   const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
-  
+  const freeShippingThreshold = 300;
+  const shippingCost = 12.99;
+  const amountToFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
 
   useEffect(() => { if (isDrawerOpen) syncCart(); }, [isDrawerOpen, syncCart]);
 
@@ -41,7 +43,18 @@ const CartDrawer = () => {
         </div>
 
         <div className="px-4 py-3 bg-surface-elevated">
-          <p className="text-xs text-success font-medium">🎉 Free shipping on all orders!</p>
+          {amountToFreeShipping > 0 ? (
+            <>
+              <p className="text-xs text-muted-foreground mb-2">
+                Add <span className="font-semibold text-foreground">${amountToFreeShipping.toFixed(2)}</span> more for free shipping
+              </p>
+              <div className="h-1.5 bg-border rounded-full overflow-hidden">
+                <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${progressPercent}%` }} />
+              </div>
+            </>
+          ) : (
+            <p className="text-xs text-success font-medium">🎉 You qualify for free shipping!</p>
+          )}
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
@@ -92,7 +105,9 @@ const CartDrawer = () => {
               <span className="font-medium">Subtotal</span>
               <span className="font-display font-bold text-lg">${subtotal.toFixed(2)}</span>
             </div>
-            <p className="text-xs text-success font-medium">Free shipping</p>
+            <p className="text-xs text-muted-foreground">
+              {amountToFreeShipping <= 0 ? "Free shipping" : `Shipping: $${shippingCost.toFixed(2)}`}
+            </p>
             <button
               onClick={handleCheckout}
               disabled={isLoading || isSyncing}
