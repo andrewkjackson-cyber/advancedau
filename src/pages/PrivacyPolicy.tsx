@@ -37,7 +37,7 @@ const PrivacyPolicy = () => (
 
         <section>
           <h2 className="font-display font-bold text-xl text-foreground mb-3">7. Contact</h2>
-          <p>If you have any questions about this Privacy Policy, please contact us at support@advancedpeptidesaustralia.com.</p>
+          <p>If you have any questions about this Privacy Policy, please contact us at advancedpeptidesau@gmail.com.</p>
         </section>
       </div>
     </div>
