@@ -164,9 +164,8 @@ const CertificateOfAnalysis = () => {
               alt={`COA - ${lightboxImage.product}`}
               className="max-h-[90vh] max-w-full rounded-lg shadow-2xl"
             />
-            {/* Redaction bars over Client and Manufacturer fields */}
-            <div className="absolute bg-foreground" style={{ top: '24.5%', left: '22%', width: '50%', height: '2.8%' }} />
-            <div className="absolute bg-foreground" style={{ top: '30.5%', left: '22%', width: '50%', height: '2.8%' }} />
+            {/* Redaction bar over Client, Sample, Manufacturer, Batch fields */}
+            <div className="absolute bg-foreground" style={{ top: '23%', left: '18%', width: '58%', height: '13%' }} />
           </div>
         </div>
       )}
