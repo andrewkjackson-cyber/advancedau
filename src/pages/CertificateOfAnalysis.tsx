@@ -12,7 +12,7 @@ interface COAEntry {
 
 const coaEntries: COAEntry[] = [
   { id: "1", product: "BPC-157", packSize: "10mg", purity: "99.765%", url: "https://janoshik.com/tests/105627-BPC10_1KWNMRQ5BUSC", image: "/images/coa/bpc-157-10mg.png" },
-  { id: "2", product: "TB-500", packSize: "10mg", purity: "99.487%", url: "https://janoshik.com/tests/76829-TB_10_2TUWT1QJ9ANM", image: "/images/coa/tb-500-10mg.png" },
+  { id: "2", product: "TB-500", packSize: "10mg", purity: "99.687%", url: "https://janoshik.com/tests/76829-TB_10_2TUWT1QJ9ANM", image: "/images/coa/tb-500-10mg.png" },
   { id: "3", product: "Semaglutide", packSize: "20mg", purity: "99.839%", url: "https://janoshik.com/tests/70699-SM20_13Z1YAYTPNMN", image: "/images/coa/semaglutide-20mg.png" },
   { id: "4", product: "Tirzepatide", packSize: "10mg", purity: "99.340%", url: "https://janoshik.com/tests/80924-T10_9443IDM58EE6", image: "/images/coa/tirzepatide-10mg.png" },
   { id: "5", product: "Retatrutide", packSize: "10mg", purity: "99.665%", url: "https://janoshik.com/tests/85459-R10_BlueYellow_A3NZX4PHDI6U", image: "/images/coa/retatrutide-10mg.png" },
@@ -20,7 +20,7 @@ const coaEntries: COAEntry[] = [
   { id: "7", product: "MOTS-C", packSize: "10mg", purity: "99.655%", url: "https://verify.janoshik.com/tests/97567-MOTSC_10mg_AQHEE5KR4SPJ", image: "/images/coa/mots-c-10mg.png" },
   { id: "8", product: "MOTS-C", packSize: "40mg", purity: "99.647%", url: "https://verify.janoshik.com/tests/103228-MotsC_40mg_ZK5B24KITJKT", image: "/images/coa/mots-c-40mg.png" },
   { id: "9", product: "CJC-1295 (No DAC)", packSize: "10mg", purity: "99.488%", url: "https://verify.janoshik.com/tests/97935-CJC1295_no_DAC_10mg_Z3NKEAS5XCRJ", image: "/images/coa/cjc-1295-no-dac-10mg.png" },
-  { id: "10", product: "CJC-1295 (No DAC)", packSize: "5mg", purity: "99.045%", url: "https://janoshik.com/tests/93215-CJC_No_DAC_5mg_8IQ8FHHMZWKC", image: "/images/coa/cjc-1295-no-dac-5mg.png" },
+  { id: "10", product: "CJC-1295 (No DAC)", packSize: "5mg", purity: "99.065%", url: "https://janoshik.com/tests/93215-CJC_No_DAC_5mg_8IQ8FHHMZWKC", image: "/images/coa/cjc-1295-no-dac-5mg.png" },
   { id: "11", product: "Ipamorelin", packSize: "10mg", purity: "99.442%", url: "https://verify.janoshik.com/tests/97798-ipamorelin_10_mg_AQHZBGEKX3YC", image: "/images/coa/ipamorelin-10mg.png" },
   { id: "12", product: "Tesamorelin", packSize: "10mg", purity: "99.426%", url: "https://janoshik.com/tests/98686-Tessa_H6AQGINN3FM8", image: "/images/coa/tesamorelin-10mg.png" },
   { id: "13", product: "Melanotan II", packSize: "10mg", purity: "99.873%", url: "https://verify.janoshik.com/tests/108815-Melanotan_2_10mg_H9FHGPVXCDIE", image: "/images/coa/melanotan-ii-10mg.png" },
@@ -32,7 +32,7 @@ const coaEntries: COAEntry[] = [
   { id: "19", product: "SS-31", packSize: "10mg", purity: "99.163%", url: "https://janoshik.com/tests/80926-SS31_10_4U9R14M56UI8", image: "/images/coa/ss-31-10mg.png" },
   { id: "20", product: "GLOW Stack", packSize: "70mg", url: "https://verify.janoshik.com/tests/108816-GLOW70_ISKMQN1TDGCP", image: "/images/coa/glow-stack-70mg.png" },
   { id: "21", product: "KLOW Stack", packSize: "80mg", url: "https://janoshik.com/tests/91609-KLOW80_9M2THZKXYULH", image: "/images/coa/klow-stack-80mg.png" },
-  { id: "22", product: "Semax / Selank / BPC", packSize: "Various", purity: "99.777%", url: "https://janoshik.com/tests/92374-A_B_C_VDX9ZQ6ET751", image: "/images/coa/semax-selank-bpc.png" },
+  { id: "22", product: "GHK-Cu", packSize: "A,B,C Variants", purity: "99.777%", url: "https://janoshik.com/tests/92374-A_B_C_VDX9ZQ6ET751", image: "/images/coa/ghk-cu-abc.png" },
 ];
 
 const CertificateOfAnalysis = () => {
