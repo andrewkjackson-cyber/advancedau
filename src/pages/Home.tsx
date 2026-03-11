@@ -112,9 +112,9 @@ const Home = () => {
           <div className="flex justify-center py-12">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div> :
-          products.length > 0 ?
+          orderedProducts.length > 0 ?
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6">
-              {products.map((p) =>
+              {orderedProducts.map((p) =>
             <ShopifyProductCard key={p.node.id} product={p} />
             )}
             </div> :
