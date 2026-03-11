@@ -93,8 +93,8 @@ const CertificateOfAnalysis = () => {
                     draggable={false}
                   />
                   {/* Redaction bars over Client and Manufacturer fields */}
-                  <div className="absolute bg-foreground" style={{ top: '20.5%', left: '17%', width: '60%', height: '4.5%' }} />
-                  <div className="absolute bg-foreground" style={{ top: '26.5%', left: '17%', width: '60%', height: '4.5%' }} />
+                  <div className="absolute bg-foreground" style={{ top: '18%', left: '16%', width: '62%', height: '5%' }} />
+                  <div className="absolute bg-foreground" style={{ top: '24%', left: '16%', width: '62%', height: '5%' }} />
                   <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/5 transition-colors flex items-center justify-center">
                     <ZoomIn className="h-8 w-8 text-foreground/0 group-hover:text-foreground/50 transition-colors" />
                   </div>
@@ -169,8 +169,8 @@ const CertificateOfAnalysis = () => {
               draggable={false}
             />
             {/* Redaction bars over Client and Manufacturer fields */}
-            <div className="absolute bg-foreground" style={{ top: '20.5%', left: '17%', width: '60%', height: '4.5%' }} />
-            <div className="absolute bg-foreground" style={{ top: '26.5%', left: '17%', width: '60%', height: '4.5%' }} />
+            <div className="absolute bg-foreground" style={{ top: '18%', left: '16%', width: '62%', height: '5%' }} />
+            <div className="absolute bg-foreground" style={{ top: '24%', left: '16%', width: '62%', height: '5%' }} />
           </div>
         </div>
       )}

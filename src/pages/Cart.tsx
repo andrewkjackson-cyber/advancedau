@@ -6,8 +6,10 @@ const Cart = () => {
   const { items, updateQuantity, removeItem, isLoading, isSyncing, getCheckoutUrl } = useCartStore();
   const subtotal = items.reduce((sum, i) => sum + (parseFloat(i.price.amount) * i.quantity), 0);
   const freeShippingThreshold = 300;
+  const shippingCost = 12.99;
   const amountToFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
   const progressPercent = Math.min(100, (subtotal / freeShippingThreshold) * 100);
+  const total = subtotal + (amountToFreeShipping > 0 ? shippingCost : 0);
 
   const handleCheckout = () => {
     const checkoutUrl = getCheckoutUrl();
@@ -97,11 +99,11 @@ const Cart = () => {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Shipping</span>
-                  <span className="font-medium">{amountToFreeShipping <= 0 ? "Free" : "Calculated at checkout"}</span>
+                  <span className="font-medium">{amountToFreeShipping <= 0 ? "Free" : `$${shippingCost.toFixed(2)}`}</span>
                 </div>
                 <div className="border-t border-border pt-4 flex justify-between">
                   <span className="font-display font-bold">Total</span>
-                  <span className="font-display font-bold text-xl">${subtotal.toFixed(2)}</span>
+                  <span className="font-display font-bold text-xl">${total.toFixed(2)}</span>
                 </div>
                 <button
                   onClick={handleCheckout}
