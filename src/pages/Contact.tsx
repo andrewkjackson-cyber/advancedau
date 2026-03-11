@@ -26,7 +26,7 @@ const Contact = () => {
             <div className="p-6 bg-surface-elevated rounded-xl border border-border">
               <Mail className="h-6 w-6 text-primary mb-3" />
               <h3 className="font-display font-semibold text-sm mb-1">Email</h3>
-              <p className="text-sm text-muted-foreground">support@advancedpeptidesaustralia.com</p>
+              <p className="text-sm text-muted-foreground break-all">advancedpeptidesau@gmail.com</p>
             </div>
             <div className="p-6 bg-surface-elevated rounded-xl border border-border">
               <MapPin className="h-6 w-6 text-primary mb-3" />

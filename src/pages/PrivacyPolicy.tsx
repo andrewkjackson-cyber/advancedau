@@ -32,7 +32,7 @@ const PrivacyPolicy = () => (
 
         <section>
           <h2 className="font-display font-bold text-xl text-foreground mb-3">6. Your Rights</h2>
-          <p>You have the right to access, correct, or delete your personal information. To make a request, please contact us at support@advancedpeptidesaustralia.com.</p>
+          <p>You have the right to access, correct, or delete your personal information. To make a request, please contact us at advancedpeptidesau@gmail.com.</p>
         </section>
 
         <section>

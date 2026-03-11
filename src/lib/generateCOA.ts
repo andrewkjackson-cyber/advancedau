@@ -92,7 +92,7 @@ export function generateCOA(product: Product): void {
   <div class="footer">
     <div>
       <strong>Advanced Peptides Australia</strong><br>
-      support@advancedpeptidesaustralia.com<br>
+      advancedpeptidesau@gmail.com<br>
       Australia
     </div>
     <div class="stamp">

@@ -47,7 +47,7 @@ const TermsAndConditions = () => (
 
         <section>
           <h2 className="font-display font-bold text-xl text-foreground mb-3">9. Contact</h2>
-          <p>For questions about these terms, contact us at support@advancedpeptidesaustralia.com.</p>
+          <p>For questions about these terms, contact us at advancedpeptidesau@gmail.com.</p>
         </section>
       </div>
     </div>
