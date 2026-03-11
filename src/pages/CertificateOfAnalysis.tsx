@@ -90,6 +90,9 @@ const CertificateOfAnalysis = () => {
                     className="w-full h-auto"
                     loading="lazy"
                   />
+                  {/* Redaction bars over Client and Manufacturer fields */}
+                  <div className="absolute bg-foreground" style={{ top: '24.5%', left: '22%', width: '50%', height: '2.8%' }} />
+                  <div className="absolute bg-foreground" style={{ top: '30.5%', left: '22%', width: '50%', height: '2.8%' }} />
                   <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/5 transition-colors flex items-center justify-center">
                     <ZoomIn className="h-8 w-8 text-foreground/0 group-hover:text-foreground/50 transition-colors" />
                   </div>
@@ -156,12 +159,16 @@ const CertificateOfAnalysis = () => {
           >
             <X className="h-6 w-6" />
           </button>
-          <img
-            src={lightboxImage.src}
-            alt={`COA - ${lightboxImage.product}`}
-            className="max-h-[90vh] max-w-full rounded-lg shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          />
+          <div className="relative inline-block" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={lightboxImage.src}
+              alt={`COA - ${lightboxImage.product}`}
+              className="max-h-[90vh] max-w-full rounded-lg shadow-2xl"
+            />
+            {/* Redaction bars over Client and Manufacturer fields */}
+            <div className="absolute bg-foreground" style={{ top: '24.5%', left: '22%', width: '50%', height: '2.8%' }} />
+            <div className="absolute bg-foreground" style={{ top: '30.5%', left: '22%', width: '50%', height: '2.8%' }} />
+          </div>
         </div>
       )}
     </div>
