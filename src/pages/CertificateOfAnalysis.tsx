@@ -31,8 +31,8 @@ const coaEntries: COAEntry[] = [
   { id: "18", product: "GHK-Cu", packSize: "100mg", purity: "99.453%", url: "https://janoshik.com/tests/102112-Ghk_cu_100_SYH79DCV36D1", image: "/images/coa/ghk-cu-100mg.png" },
   { id: "19", product: "SS-31", packSize: "10mg", purity: "99.163%", url: "https://janoshik.com/tests/80926-SS31_10_4U9R14M56UI8", image: "/images/coa/ss-31-10mg.png" },
   { id: "20", product: "GLOW Stack", packSize: "70mg", url: "https://verify.janoshik.com/tests/108816-GLOW70_ISKMQN1TDGCP", image: "/images/coa/glow-stack-70mg.png" },
-  { id: "21", product: "KLOW Stack", packSize: "80mg", url: "https://janoshik.com/tests/91609-KLOW80_9M2THZKXYULH" },
-  { id: "22", product: "Semax / Selank / BPC", packSize: "Various", url: "https://janoshik.com/tests/92374-A_B_C_VDX9ZQ6ET751" },
+  { id: "21", product: "KLOW Stack", packSize: "80mg", url: "https://janoshik.com/tests/91609-KLOW80_9M2THZKXYULH", image: "/images/coa/klow-stack-80mg.png" },
+  { id: "22", product: "Semax / Selank / BPC", packSize: "Various", purity: "99.777%", url: "https://janoshik.com/tests/92374-A_B_C_VDX9ZQ6ET751", image: "/images/coa/semax-selank-bpc.png" },
 ];
 
 const CertificateOfAnalysis = () => {
