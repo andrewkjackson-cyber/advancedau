@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, FileCheck, FlaskConical, ExternalLink } from "lucide-react";
+import { Search, FileCheck, FlaskConical, ExternalLink, X } from "lucide-react";
 
 interface COAEntry {
   id: string;
@@ -36,6 +36,7 @@ const coaEntries: COAEntry[] = [
 
 const CertificateOfAnalysis = () => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCOA, setSelectedCOA] = useState<COAEntry | null>(null);
 
   const filtered = coaEntries.filter(e =>
     e.product.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -70,10 +71,52 @@ const CertificateOfAnalysis = () => {
           </div>
         </div>
 
+        {/* Embedded COA Viewer */}
+        {selectedCOA && (
+          <div className="mb-10">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display font-semibold text-lg">
+                {selectedCOA.product} — {selectedCOA.packSize}
+              </h2>
+              <div className="flex items-center gap-3">
+                <a
+                  href={selectedCOA.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-primary hover:underline flex items-center gap-1"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" /> Open in new tab
+                </a>
+                <button
+                  onClick={() => setSelectedCOA(null)}
+                  className="p-1.5 rounded-lg hover:bg-muted transition-colors"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+            <div className="border border-border rounded-xl overflow-hidden bg-white">
+              <iframe
+                src={selectedCOA.url}
+                title={`COA - ${selectedCOA.product} ${selectedCOA.packSize}`}
+                className="w-full border-0"
+                style={{ height: "80vh", minHeight: "600px" }}
+                sandbox="allow-scripts allow-same-origin"
+              />
+            </div>
+          </div>
+        )}
+
         {/* COA Grid */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map(entry => (
-            <div key={entry.id} className="border border-border rounded-xl p-5 hover:shadow-md transition-shadow bg-card">
+            <div
+              key={entry.id}
+              className={`border rounded-xl p-5 hover:shadow-md transition-all bg-card cursor-pointer ${
+                selectedCOA?.id === entry.id ? "border-primary ring-2 ring-primary/20" : "border-border"
+              }`}
+              onClick={() => setSelectedCOA(entry)}
+            >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-teal-muted rounded-lg flex items-center justify-center shrink-0">
                   <FlaskConical className="h-6 w-6 text-primary" />
@@ -85,14 +128,9 @@ const CertificateOfAnalysis = () => {
                   <p className="text-xs text-muted-foreground">Tested by Janoshik Analytical</p>
                 </div>
               </div>
-              <a
-                href={entry.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 w-full flex items-center justify-center gap-2 py-2.5 border border-border rounded-lg text-sm font-medium hover:bg-muted transition-colors"
-              >
-                <ExternalLink className="h-4 w-4" /> View COA
-              </a>
+              <div className="mt-4 w-full flex items-center justify-center gap-2 py-2.5 border border-border rounded-lg text-sm font-medium hover:bg-muted transition-colors">
+                <FileCheck className="h-4 w-4" /> View COA
+              </div>
             </div>
           ))}
         </div>
