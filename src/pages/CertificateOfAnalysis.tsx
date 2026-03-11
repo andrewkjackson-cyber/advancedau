@@ -171,6 +171,7 @@ const CertificateOfAnalysis = () => {
           </div>
         </div>
       )}
+    </div>
   );
 };
 
