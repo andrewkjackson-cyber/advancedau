@@ -41,18 +41,7 @@ const CartDrawer = () => {
         </div>
 
         <div className="px-4 py-3 bg-surface-elevated">
-          {amountToFreeShipping > 0 ? (
-            <>
-              <p className="text-xs text-muted-foreground mb-2">
-                Add <span className="font-semibold text-foreground">${amountToFreeShipping.toFixed(2)}</span> more for free shipping
-              </p>
-              <div className="h-1.5 bg-border rounded-full overflow-hidden">
-                <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${progressPercent}%` }} />
-              </div>
-            </>
-          ) : (
-            <p className="text-xs text-success font-medium">🎉 You qualify for free shipping!</p>
-          )}
+          <p className="text-xs text-success font-medium">🎉 Free shipping on all orders!</p>
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
