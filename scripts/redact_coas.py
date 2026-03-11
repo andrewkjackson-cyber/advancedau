@@ -13,8 +13,8 @@ COA_DIR = "/home/s84654/Desktop/advancedpeptides/advancedpeptidesau/public/image
 # Redaction areas (relative coordinates)
 # Janoshik layout: Client → Sample → Manufacturer → Batch
 REDACTIONS = [
-    {"name": "Client", "top": 0.208, "height": 0.018, "left": 0.23, "width": 0.60},      # Client value
-    {"name": "Manufacturer", "top": 0.285, "height": 0.018, "left": 0.23, "width": 0.60}, # Manufacturer value
+    {"name": "Client", "top": 0.218, "height": 0.020, "left": 0.23, "width": 0.60},      # Client value (lowered)
+    {"name": "Manufacturer", "top": 0.285, "height": 0.020, "left": 0.23, "width": 0.60}, # Manufacturer value
 ]
 
 def redact_image(image_path, output_path=None):
