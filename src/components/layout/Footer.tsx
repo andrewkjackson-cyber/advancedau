@@ -47,7 +47,7 @@ const Footer = () => {
             <ul className="space-y-2.5">
               <li className="flex items-center gap-2 text-sm text-primary-foreground/70">
                 <Mail className="h-4 w-4 shrink-0" />
-                support@advancedpeptidesaustralia.com
+                advancedpeptidesau@gmail.com
               </li>
               <li className="flex items-center gap-2 text-sm text-primary-foreground/70">
                 <MapPin className="h-4 w-4 shrink-0" />
