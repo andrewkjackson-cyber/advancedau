@@ -82,14 +82,19 @@ const CertificateOfAnalysis = () => {
               {entry.image ? (
                 <button
                   onClick={() => setLightboxImage({ src: entry.image!, product: `${entry.product} ${entry.packSize}` })}
-                  className="w-full relative group cursor-zoom-in"
+                  className="w-full relative group cursor-zoom-in select-none"
+                  onContextMenu={(e) => e.preventDefault()}
                 >
                   <img
                     src={entry.image}
                     alt={`COA - ${entry.product} ${entry.packSize}`}
-                    className="w-full h-auto"
+                    className="w-full h-auto pointer-events-none"
                     loading="lazy"
+                    draggable={false}
                   />
+                  {/* Redaction bars over Client and Manufacturer fields */}
+                  <div className="absolute bg-foreground" style={{ top: '23.5%', left: '18%', width: '58%', height: '3%' }} />
+                  <div className="absolute bg-foreground" style={{ top: '29.5%', left: '18%', width: '58%', height: '3%' }} />
                   <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/5 transition-colors flex items-center justify-center">
                     <ZoomIn className="h-8 w-8 text-foreground/0 group-hover:text-foreground/50 transition-colors" />
                   </div>
@@ -156,12 +161,16 @@ const CertificateOfAnalysis = () => {
           >
             <X className="h-6 w-6" />
           </button>
-          <div className="relative inline-block" onClick={(e) => e.stopPropagation()}>
+          <div className="relative inline-block select-none" onClick={(e) => e.stopPropagation()} onContextMenu={(e) => e.preventDefault()}>
             <img
               src={lightboxImage.src}
               alt={`COA - ${lightboxImage.product}`}
-              className="max-h-[90vh] max-w-full rounded-lg shadow-2xl"
+              className="max-h-[90vh] max-w-full rounded-lg shadow-2xl pointer-events-none"
+              draggable={false}
             />
+            {/* Redaction bars over Client and Manufacturer fields */}
+            <div className="absolute bg-foreground" style={{ top: '23.5%', left: '18%', width: '58%', height: '3%' }} />
+            <div className="absolute bg-foreground" style={{ top: '29.5%', left: '18%', width: '58%', height: '3%' }} />
           </div>
         </div>
       )}
