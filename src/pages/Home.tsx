@@ -31,17 +31,19 @@ const testimonials = [
 
 
 const Home = () => {
-  const { data: products = [], isLoading } = useShopifyProducts(6);
+  const { data: products = [], isLoading } = useShopifyProducts(50);
 
-  // Reorder: Reta, GHK-Cu, GHK Serum, Melanotan II first
-  const priorityHandles = ['retatrutide-10mg', 'ghk-cu-50mg', 'ghk-cu-serum-30ml', 'melanotan-ii-10mg'];
-  const orderedProducts = useMemo(() => {
-    if (!products.length) return products;
-    const priority = priorityHandles
+  // Most Popular: Reta, GHK-Cu, GHK Serum, Melanotan II
+  const popularHandles = ['retatrutide-10mg', 'ghk-cu-50mg', 'ghk-cu-serum-30ml', 'melanotan-ii-10mg'];
+  const popularProducts = useMemo(() => {
+    return popularHandles
       .map(h => products.find(p => p.node.handle === h))
       .filter(Boolean) as typeof products;
-    const rest = products.filter(p => !priorityHandles.includes(p.node.handle));
-    return [...priority, ...rest];
+  }, [products]);
+
+  // Remaining products for "Our Products" section (excluding popular ones)
+  const remainingProducts = useMemo(() => {
+    return products.filter(p => !popularHandles.includes(p.node.handle)).slice(0, 6);
   }, [products]);
 
   return (
@@ -101,30 +103,51 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Products */}
+      {/* Most Popular */}
       <section className="py-16 md:py-20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Most Popular</h2>
+            <p className="text-muted-foreground max-w-md mx-auto">Our best-selling research peptides and serums.</p>
+          </div>
+          {isLoading ? (
+            <div className="flex justify-center py-12">
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            </div>
+          ) : popularProducts.length > 0 ? (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+              {popularProducts.map((p) => (
+                <ShopifyProductCard key={p.node.id} product={p} />
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      {/* Products */}
+      <section className="py-16 md:py-20 bg-surface-elevated">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
             <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Our Products</h2>
             <p className="text-muted-foreground max-w-md mx-auto">Research-grade peptides and serums.</p>
           </div>
-          {isLoading ?
-          <div className="flex justify-center py-12">
+          {isLoading ? (
+            <div className="flex justify-center py-12">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
-            </div> :
-          orderedProducts.length > 0 ?
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6">
-              {orderedProducts.map((p) =>
-            <ShopifyProductCard key={p.node.id} product={p} />
-            )}
-            </div> :
-
-          <div className="text-center py-12">
+            </div>
+          ) : remainingProducts.length > 0 ? (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6">
+              {remainingProducts.map((p) => (
+                <ShopifyProductCard key={p.node.id} product={p} />
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12">
               <p className="text-muted-foreground">
                 No products yet. Products will appear here once added to the store.
               </p>
             </div>
-          }
+          )}
           <div className="text-center mt-10">
             <Link to="/shop" className="inline-flex items-center gap-2 text-primary font-medium hover:underline">
               View All Products <ArrowRight className="h-4 w-4" />
