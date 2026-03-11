@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, FileCheck, FlaskConical, ExternalLink } from "lucide-react";
+import { Search, FileCheck, FlaskConical, ExternalLink, X, ZoomIn } from "lucide-react";
 
 interface COAEntry {
   id: string;
@@ -7,19 +7,20 @@ interface COAEntry {
   packSize: string;
   purity?: string;
   url: string;
+  image?: string;
 }
 
 const coaEntries: COAEntry[] = [
-  { id: "1", product: "BPC-157", packSize: "10mg", purity: "≥98% (HPLC)", url: "https://janoshik.com/tests/105627-BPC10_1KWNMRQ5BUSC" },
-  { id: "2", product: "TB-500", packSize: "10mg", purity: "≥98% (HPLC)", url: "https://janoshik.com/tests/76829-TB_10_2TUWT1QJ9ANM" },
-  { id: "3", product: "Semaglutide", packSize: "20mg", purity: "≥97% (HPLC)", url: "https://janoshik.com/tests/70699-SM20_13Z1YAYTPNMN" },
-  { id: "4", product: "Tirzepatide", packSize: "10mg", purity: "≥98% (HPLC)", url: "https://janoshik.com/tests/80924-T10_9443IDM58EE6" },
-  { id: "5", product: "Retatrutide", packSize: "10mg", purity: "≥97% (HPLC)", url: "https://janoshik.com/tests/85459-R10_BlueYellow_A3NZX4PHDI6U" },
-  { id: "6", product: "Retatrutide", packSize: "20mg", purity: "≥97% (HPLC)", url: "https://janoshik.com/tests/91648-Retatrutide_20mg_I49R42E5M568" },
-  { id: "7", product: "MOTS-C", packSize: "10mg", purity: "≥98% (HPLC)", url: "https://verify.janoshik.com/tests/97567-MOTSC_10mg_AQHEE5KR4SPJ" },
-  { id: "8", product: "MOTS-C", packSize: "40mg", purity: "≥98% (HPLC)", url: "https://verify.janoshik.com/tests/103228-MotsC_40mg_ZK5B24KITJKT" },
-  { id: "9", product: "CJC-1295 (No DAC)", packSize: "10mg", purity: "≥98% (HPLC)", url: "https://verify.janoshik.com/tests/97935-CJC1295_no_DAC_10mg_Z3NKEAS5XCRJ" },
-  { id: "10", product: "CJC-1295 (No DAC)", packSize: "5mg", purity: "≥98% (HPLC)", url: "https://janoshik.com/tests/93215-CJC_No_DAC_5mg_8IQ8FHHMZWKC" },
+  { id: "1", product: "BPC-157", packSize: "10mg", purity: "99.765%", url: "https://janoshik.com/tests/105627-BPC10_1KWNMRQ5BUSC", image: "/images/coa/bpc-157-10mg.png" },
+  { id: "2", product: "TB-500", packSize: "10mg", purity: "99.487%", url: "https://janoshik.com/tests/76829-TB_10_2TUWT1QJ9ANM", image: "/images/coa/tb-500-10mg.png" },
+  { id: "3", product: "Semaglutide", packSize: "20mg", purity: "99.839%", url: "https://janoshik.com/tests/70699-SM20_13Z1YAYTPNMN", image: "/images/coa/semaglutide-20mg.png" },
+  { id: "4", product: "Tirzepatide", packSize: "10mg", purity: "99.340%", url: "https://janoshik.com/tests/80924-T10_9443IDM58EE6", image: "/images/coa/tirzepatide-10mg.png" },
+  { id: "5", product: "Retatrutide", packSize: "10mg", purity: "99.665%", url: "https://janoshik.com/tests/85459-R10_BlueYellow_A3NZX4PHDI6U", image: "/images/coa/retatrutide-10mg.png" },
+  { id: "6", product: "Retatrutide", packSize: "20mg", purity: "99.888%", url: "https://janoshik.com/tests/91648-Retatrutide_20mg_I49R42E5M568", image: "/images/coa/retatrutide-20mg.png" },
+  { id: "7", product: "MOTS-C", packSize: "10mg", purity: "99.655%", url: "https://verify.janoshik.com/tests/97567-MOTSC_10mg_AQHEE5KR4SPJ", image: "/images/coa/mots-c-10mg.png" },
+  { id: "8", product: "MOTS-C", packSize: "40mg", purity: "99.647%", url: "https://verify.janoshik.com/tests/103228-MotsC_40mg_ZK5B24KITJKT", image: "/images/coa/mots-c-40mg.png" },
+  { id: "9", product: "CJC-1295 (No DAC)", packSize: "10mg", purity: "99.488%", url: "https://verify.janoshik.com/tests/97935-CJC1295_no_DAC_10mg_Z3NKEAS5XCRJ", image: "/images/coa/cjc-1295-no-dac-10mg.png" },
+  { id: "10", product: "CJC-1295 (No DAC)", packSize: "5mg", purity: "99.045%", url: "https://janoshik.com/tests/93215-CJC_No_DAC_5mg_8IQ8FHHMZWKC", image: "/images/coa/cjc-1295-no-dac-5mg.png" },
   { id: "11", product: "Ipamorelin", packSize: "10mg", purity: "≥98% (HPLC)", url: "https://verify.janoshik.com/tests/97798-ipamorelin_10_mg_AQHZBGEKX3YC" },
   { id: "12", product: "Tesamorelin", packSize: "10mg", purity: "≥97% (HPLC)", url: "https://janoshik.com/tests/98686-Tessa_H6AQGINN3FM8" },
   { id: "13", product: "Melanotan II", packSize: "10mg", purity: "≥98% (HPLC)", url: "https://verify.janoshik.com/tests/108815-Melanotan_2_10mg_H9FHGPVXCDIE" },
@@ -36,6 +37,7 @@ const coaEntries: COAEntry[] = [
 
 const CertificateOfAnalysis = () => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [lightboxImage, setLightboxImage] = useState<{ src: string; product: string } | null>(null);
 
   const filtered = coaEntries.filter(e =>
     e.product.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -73,28 +75,58 @@ const CertificateOfAnalysis = () => {
         {/* COA Grid */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map(entry => (
-            <a
+            <div
               key={entry.id}
-              href={entry.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-border rounded-xl p-5 hover:shadow-md hover:border-primary/30 transition-all bg-card block"
+              className="border border-border rounded-xl overflow-hidden hover:shadow-md hover:border-primary/30 transition-all bg-card"
             >
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-teal-muted rounded-lg flex items-center justify-center shrink-0">
-                  <FlaskConical className="h-6 w-6 text-primary" />
+              {entry.image ? (
+                <button
+                  onClick={() => setLightboxImage({ src: entry.image!, product: `${entry.product} ${entry.packSize}` })}
+                  className="w-full relative group cursor-zoom-in"
+                >
+                  <img
+                    src={entry.image}
+                    alt={`COA - ${entry.product} ${entry.packSize}`}
+                    className="w-full h-auto"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/5 transition-colors flex items-center justify-center">
+                    <ZoomIn className="h-8 w-8 text-foreground/0 group-hover:text-foreground/50 transition-colors" />
+                  </div>
+                </button>
+              ) : (
+                <div className="p-5">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 bg-teal-muted rounded-lg flex items-center justify-center shrink-0">
+                      <FlaskConical className="h-6 w-6 text-primary" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-display font-semibold text-sm">{entry.product}</h3>
+                      <p className="text-xs text-muted-foreground mt-0.5">Pack: {entry.packSize}</p>
+                      {entry.purity && <p className="text-xs text-muted-foreground">Purity: {entry.purity}</p>}
+                    </div>
+                  </div>
                 </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="font-display font-semibold text-sm">{entry.product}</h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">Pack: {entry.packSize}</p>
-                  {entry.purity && <p className="text-xs text-muted-foreground">Purity: {entry.purity}</p>}
-                  <p className="text-xs text-muted-foreground">Tested by Janoshik Analytical</p>
+              )}
+              <div className="p-4 border-t border-border">
+                <div className="flex items-center justify-between mb-2">
+                  <div>
+                    <h3 className="font-display font-semibold text-sm">{entry.product}</h3>
+                    <p className="text-xs text-muted-foreground">
+                      {entry.packSize} {entry.purity ? `· ${entry.purity}` : ""}
+                    </p>
+                  </div>
                 </div>
+                <a
+                  href={entry.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center gap-2 py-2 border border-border rounded-lg text-xs font-medium hover:bg-muted transition-colors"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" /> Verify on Janoshik
+                </a>
               </div>
-              <div className="mt-4 w-full flex items-center justify-center gap-2 py-2.5 border border-border rounded-lg text-sm font-medium hover:bg-muted transition-colors">
-                <ExternalLink className="h-4 w-4" /> View COA
-              </div>
-            </a>
+            </div>
           ))}
         </div>
 
@@ -107,10 +139,31 @@ const CertificateOfAnalysis = () => {
         {/* Note */}
         <div className="mt-12 p-6 bg-surface-elevated rounded-xl border border-border text-center">
           <p className="text-sm text-muted-foreground">
-            All COAs are hosted and verified by <a href="https://janoshik.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">Janoshik Analytical</a>. Can't find a specific COA? <a href="/contact" className="text-primary hover:underline font-medium">Contact us</a>.
+            All COAs are tested and verified by <a href="https://janoshik.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-medium">Janoshik Analytical</a>. Can't find a specific COA? <a href="/contact" className="text-primary hover:underline font-medium">Contact us</a>.
           </p>
         </div>
       </div>
+
+      {/* Lightbox */}
+      {lightboxImage && (
+        <div
+          className="fixed inset-0 z-50 bg-foreground/80 flex items-center justify-center p-4"
+          onClick={() => setLightboxImage(null)}
+        >
+          <button
+            className="absolute top-4 right-4 p-2 bg-background rounded-full shadow-lg hover:bg-muted transition-colors"
+            onClick={() => setLightboxImage(null)}
+          >
+            <X className="h-6 w-6" />
+          </button>
+          <img
+            src={lightboxImage.src}
+            alt={`COA - ${lightboxImage.product}`}
+            className="max-h-[90vh] max-w-full rounded-lg shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 };
