@@ -11,9 +11,7 @@ const CartDrawer = () => {
 
   const subtotal = items.reduce((sum, i) => sum + (parseFloat(i.price.amount) * i.quantity), 0);
   const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
-  const freeShippingThreshold = 300;
-  const shippingCost = 12.99;
-  const amountToFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
+  
 
   useEffect(() => { if (isDrawerOpen) syncCart(); }, [isDrawerOpen, syncCart]);
 
@@ -105,9 +103,7 @@ const CartDrawer = () => {
               <span className="font-medium">Subtotal</span>
               <span className="font-display font-bold text-lg">${subtotal.toFixed(2)}</span>
             </div>
-            <p className="text-xs text-muted-foreground">
-              {amountToFreeShipping <= 0 ? "Free shipping" : `Shipping: $${shippingCost.toFixed(2)}`}
-            </p>
+            <p className="text-xs text-success font-medium">Free shipping</p>
             <button
               onClick={handleCheckout}
               disabled={isLoading || isSyncing}

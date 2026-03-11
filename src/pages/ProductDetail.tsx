@@ -196,7 +196,7 @@ const ProductDetail = () => {
 
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Truck className="h-4 w-4" />
-              Free shipping on orders over $300
+              Free shipping on all orders
             </div>
 
             {/* Accordions */}
