@@ -9,11 +9,20 @@ const ProductDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const { data: product, isLoading, error } = useShopifyProduct(slug || "");
   const { data: allProducts = [] } = useShopifyProducts(8);
+  const { data: bacWaterResults = [] } = useShopifyProducts(1, "title:BAC Water");
   const addItem = useCartStore(state => state.addItem);
   const cartLoading = useCartStore(state => state.isLoading);
   const [quantity, setQuantity] = useState(1);
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const [openAccordion, setOpenAccordion] = useState<string | null>("description");
+  const [addBacWater, setAddBacWater] = useState(false);
+  const [bacWaterQty, setBacWaterQty] = useState(1);
+
+  const bacWaterProduct = bacWaterResults[0];
+  const bacWaterVariant = bacWaterProduct?.node.variants.edges[0]?.node;
+  const bacWaterPrice = bacWaterVariant ? parseFloat(bacWaterVariant.price.amount) : 0;
+  const bacWaterImage = bacWaterProduct?.node.images.edges[0]?.node;
+  const isBacWater = product?.handle === bacWaterProduct?.node.handle;
 
   if (isLoading) {
     return (
