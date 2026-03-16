@@ -60,7 +60,19 @@ const ProductDetail = () => {
       quantity,
       selectedOptions: variant.selectedOptions || [],
     });
+    if (addBacWater && bacWaterVariant && bacWaterProduct) {
+      await addItem({
+        product: bacWaterProduct,
+        variantId: bacWaterVariant.id,
+        variantTitle: bacWaterVariant.title,
+        price: bacWaterVariant.price,
+        quantity: bacWaterQty,
+        selectedOptions: bacWaterVariant.selectedOptions || [],
+      });
+    }
   };
+
+  const totalPrice = (price * quantity) + (addBacWater ? bacWaterPrice * bacWaterQty : 0);
 
   const toggleAccordion = (id: string) => {
     setOpenAccordion(prev => prev === id ? null : id);
