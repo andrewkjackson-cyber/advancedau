@@ -191,6 +191,45 @@ const ProductDetail = () => {
                   </div>
                 </div>
 
+                {/* BAC Water Add-on */}
+                {bacWaterProduct && bacWaterVariant && !isBacWater && (
+                  <div className={`rounded-lg border transition-colors ${addBacWater ? 'border-primary bg-primary/5' : 'border-border bg-surface-elevated'} p-3`}>
+                    <label className="flex items-start gap-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={addBacWater}
+                        onChange={(e) => setAddBacWater(e.target.checked)}
+                        className="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-primary"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          {bacWaterImage && (
+                            <img src={bacWaterImage.url} alt={bacWaterImage.altText || "BAC Water"} className="w-10 h-10 rounded-md object-cover shrink-0" />
+                          )}
+                          <div>
+                            <span className="text-sm font-medium block">Add BAC Water 10ml</span>
+                            <span className="text-xs text-muted-foreground">For reconstitution — ${bacWaterPrice.toFixed(2)} each</span>
+                          </div>
+                        </div>
+                        {addBacWater && (
+                          <div className="flex items-center gap-2 mt-2 ml-12">
+                            <span className="text-xs text-muted-foreground">Qty:</span>
+                            <div className="flex items-center border border-border rounded-md">
+                              <button onClick={() => setBacWaterQty(q => Math.max(1, q - 1))} className="p-1.5 hover:bg-muted transition-colors">
+                                <Minus className="h-3 w-3" />
+                              </button>
+                              <span className="w-8 text-center text-sm font-medium">{bacWaterQty}</span>
+                              <button onClick={() => setBacWaterQty(q => q + 1)} className="p-1.5 hover:bg-muted transition-colors">
+                                <Plus className="h-3 w-3" />
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </label>
+                  </div>
+                )}
+
                 <button
                   onClick={handleAddToCart}
                   disabled={cartLoading}
@@ -200,7 +239,7 @@ const ProductDetail = () => {
                     <Loader2 className="h-5 w-5 animate-spin" />
                   ) : (
                     <>
-                      <ShoppingCart className="h-5 w-5" /> Add to Cart — {currency === 'AUD' ? '$' : currency}{(price * quantity).toFixed(2)}
+                      <ShoppingCart className="h-5 w-5" /> Add to Cart — {currency === 'AUD' ? '$' : currency}{totalPrice.toFixed(2)}
                     </>
                   )}
                 </button>
