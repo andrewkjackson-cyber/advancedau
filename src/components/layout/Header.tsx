@@ -111,6 +111,7 @@ const Header = () => {
             <div className="grid grid-cols-2 gap-2">
               <Link to="/" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors">Home</Link>
               <Link to="/shop" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors">Shop</Link>
+              <Link to="/research" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors">Research</Link>
               <Link to="/certificate-of-analysis" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors text-center">COA</Link>
               <Link to="/contact" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors">Contact Us</Link>
               <Link to="/privacy-policy" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors text-center">Privacy Policy</Link>
