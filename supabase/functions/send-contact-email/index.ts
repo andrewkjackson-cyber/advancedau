@@ -33,7 +33,7 @@ serve(async (req) => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Contact Form <noreply@advancedpeptides.com>",
+        from: "Contact Form <noreply@advancedpeptidesaustralia.com>",
         to: ["advancedpeptidesau@gmail.com"],
         subject: `[Contact] ${subject}`,
         reply_to: email,
