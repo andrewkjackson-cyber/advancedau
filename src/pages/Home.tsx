@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Truck, FlaskConical, ShieldCheck, BadgeCheck, Star, ArrowRight, FileCheck, Loader2 } from "lucide-react";
+import { Truck, FlaskConical, ShieldCheck, BadgeCheck, Star, ArrowRight, FileCheck, Loader2, ShoppingCart } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
@@ -124,6 +124,37 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Video Background Section */}
+      <section className="relative py-20 md:py-32 overflow-hidden">
+        {/* Video Background */}
+        <div className="absolute inset-0">
+          <video
+            src="/videos/product-showcase.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-charcoal/70" />
+        </div>
+        {/* Content */}
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-4">
+            Premium Quality Peptides
+          </h2>
+          <p className="text-white/70 max-w-md mx-auto mb-8">
+            Lab-tested, verified purity. Trusted by researchers across Australia.
+          </p>
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:opacity-90 transition-opacity"
+          >
+            Shop All Products <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
       {/* Products */}
       <section className="py-16 md:py-20 bg-surface-elevated">
         <div className="container mx-auto px-4">
@@ -140,6 +171,56 @@ const Home = () => {
               {remainingProducts.map((p) => (
                 <ShopifyProductCard key={p.node.id} product={p} />
               ))}
+              {/* Static Product: KLOW */}
+              <div className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg transition-all duration-300">
+                <Link to="/shop" className="relative block aspect-square overflow-hidden bg-surface-elevated">
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-teal-muted to-primary/10">
+                    <span className="font-display font-bold text-2xl text-primary">KLOW</span>
+                  </div>
+                </Link>
+                <div className="p-4">
+                  <Link to="/shop">
+                    <h3 className="font-display font-semibold text-sm mb-1 group-hover:text-primary transition-colors">
+                      KLOW
+                    </h3>
+                  </Link>
+                  <div className="flex items-center justify-between mt-2">
+                    <span className="font-display font-bold text-lg">$ 189.99</span>
+                    <button
+                      onClick={() => window.location.href = '/shop'}
+                      className="p-2.5 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
+                      aria-label="Add KLOW to cart"
+                    >
+                      <ShoppingCart className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+              {/* Static Product: CJC + Ipamorelin */}
+              <div className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg transition-all duration-300">
+                <Link to="/shop" className="relative block aspect-square overflow-hidden bg-surface-elevated">
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-teal-muted to-primary/10">
+                    <span className="font-display font-bold text-xl text-primary text-center px-2">CJC +<br/>Ipamorelin</span>
+                  </div>
+                </Link>
+                <div className="p-4">
+                  <Link to="/shop">
+                    <h3 className="font-display font-semibold text-sm mb-1 group-hover:text-primary transition-colors">
+                      CJC + Ipamorelin
+                    </h3>
+                  </Link>
+                  <div className="flex items-center justify-between mt-2">
+                    <span className="font-display font-bold text-lg">$ 89.99</span>
+                    <button
+                      onClick={() => window.location.href = '/shop'}
+                      className="p-2.5 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
+                      aria-label="Add CJC + Ipamorelin to cart"
+                    >
+                      <ShoppingCart className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           ) : (
             <div className="text-center py-12">
