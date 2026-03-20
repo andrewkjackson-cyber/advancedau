@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Truck, FlaskConical, ShieldCheck, BadgeCheck, Star, ArrowRight, FileCheck, Loader2 } from "lucide-react";
+import { Truck, FlaskConical, ShieldCheck, BadgeCheck, Star, ArrowRight, FileCheck, Loader2, Zap, Microscope, Award } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
@@ -48,54 +48,97 @@ const Home = () => {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative min-h-[70vh] flex items-center overflow-hidden">
+      {/* Hero - Centered Layout */}
+      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroBg} alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/85 via-40% to-transparent" />
+          <img src={heroBg} alt="" className="w-full h-full object-cover scale-105 animate-slow-zoom" />
+          <div className="absolute inset-0 bg-gradient-to-b from-charcoal/90 via-charcoal/70 to-charcoal/90" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-teal/10 via-transparent to-transparent" />
         </div>
+        
+        {/* Floating particles effect */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-teal-light/30 rounded-full animate-float" />
+          <div className="absolute top-1/3 right-1/3 w-3 h-3 bg-primary/20 rounded-full animate-float-delayed" />
+          <div className="absolute bottom-1/3 left-1/3 w-2 h-2 bg-teal-light/25 rounded-full animate-float-slow" />
+        </div>
+
         <div className="container mx-auto px-4 relative z-10 py-20">
-          <div className="max-w-xl">
-            <span className="inline-block text-teal-light text-sm font-medium tracking-wider uppercase mb-4">
-              Research-Grade Quality
-            </span>
-            <h1 className="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-primary-foreground leading-tight mb-6">
-              Premium Peptides for <span className="text-teal-light">Advanced Research</span>
+          <div className="max-w-3xl mx-auto text-center">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full px-4 py-2 mb-6 animate-fade-in-up">
+              <Zap className="h-4 w-4 text-teal-light" />
+              <span className="text-teal-light text-sm font-medium tracking-wide">
+                Research-Grade Quality
+              </span>
+            </div>
+            
+            {/* Main Heading */}
+            <h1 className="font-display font-bold text-5xl md:text-6xl lg:text-7xl text-white leading-[1.1] mb-6 animate-fade-in-up">
+              Premium Peptides for{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-light via-primary to-teal-light bg-[length:200%_auto] animate-gradient">
+                Advanced Research
+              </span>
             </h1>
-            <p className="text-primary-foreground/80 text-lg mb-8 leading-relaxed">
-              Lab-tested, verified purity. Trusted by researchers across Australia. Every product backed by a
-              Certificate of Analysis.
+            
+            {/* Subheading */}
+            <p className="text-white/70 text-lg md:text-xl mb-10 leading-relaxed max-w-2xl mx-auto animate-fade-in-up animation-delay-100">
+              Lab-tested, verified purity. Trusted by researchers across Australia. 
+              Every product backed by a Certificate of Analysis.
             </p>
-            <div className="flex flex-wrap gap-4">
+            
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap justify-center gap-4 animate-fade-in-up animation-delay-200">
               <Link
                 to="/shop"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:opacity-90 transition-opacity">
-                
-                Shop Now <ArrowRight className="h-4 w-4" />
+                className="group inline-flex items-center gap-2 bg-gradient-to-r from-primary to-teal text-white px-8 py-4 rounded-full font-medium hover:shadow-lg hover:shadow-primary/25 hover:scale-105 transition-all duration-300">
+                Shop Now 
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 to="/certificate-of-analysis"
-                className="inline-flex items-center gap-2 border border-primary-foreground/30 text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:bg-primary-foreground/10 transition-colors">
-                
+                className="inline-flex items-center gap-2 bg-white/5 backdrop-blur-sm border border-white/20 text-white px-8 py-4 rounded-full font-medium hover:bg-white/10 hover:border-white/30 transition-all duration-300">
                 <FileCheck className="h-4 w-4" /> View COAs
               </Link>
             </div>
+
+            {/* Trust badges below CTA */}
+            <div className="flex flex-wrap justify-center gap-6 mt-12 animate-fade-in-up animation-delay-300">
+              {[
+                { icon: Microscope, text: "HPLC Verified" },
+                { icon: Award, text: "99%+ Purity" },
+                { icon: ShieldCheck, text: "COA Included" },
+              ].map((item) => (
+                <div key={item.text} className="flex items-center gap-2 text-white/50">
+                  <item.icon className="h-4 w-4" />
+                  <span className="text-sm">{item.text}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
+
+        {/* Bottom gradient fade */}
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
       </section>
 
-      {/* Trust Icons */}
-      <section className="py-12 bg-surface-elevated border-b border-border">
+      {/* Trust Icons - Modern Cards */}
+      <section className="py-16 bg-background">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-            {trustFeatures.map((f) =>
-            <div key={f.title} className="flex flex-col items-center text-center gap-3">
-                <div className="w-12 h-12 bg-teal-muted rounded-xl flex items-center justify-center">
-                  <f.icon className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-display font-semibold text-sm">{f.title}</h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">{f.desc}</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            {trustFeatures.map((f, i) =>
+            <div 
+              key={f.title} 
+              className="group relative bg-surface-elevated rounded-2xl p-6 border border-border hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 hover:-translate-y-1"
+              style={{ animationDelay: `${i * 100}ms` }}
+            >
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="relative">
+                  <div className="w-14 h-14 bg-gradient-to-br from-teal-muted to-primary/10 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                    <f.icon className="h-7 w-7 text-primary" />
+                  </div>
+                  <h3 className="font-display font-semibold text-base mb-1">{f.title}</h3>
+                  <p className="text-sm text-muted-foreground">{f.desc}</p>
                 </div>
               </div>
             )}
@@ -104,11 +147,18 @@ const Home = () => {
       </section>
 
       {/* Most Popular */}
-      <section className="py-16 md:py-20">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-background via-surface-elevated/30 to-background">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-10">
-            <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Most Popular</h2>
-            <p className="text-muted-foreground max-w-md mx-auto">Our best-selling research peptides and serums.</p>
+          <div className="text-center mb-12">
+            <span className="inline-block text-primary text-sm font-medium tracking-wider uppercase mb-3">
+              Best Sellers
+            </span>
+            <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl mb-4">
+              Most Popular
+            </h2>
+            <p className="text-muted-foreground max-w-md mx-auto text-lg">
+              Our best-selling research peptides and serums, trusted by researchers nationwide.
+            </p>
           </div>
           {isLoading ? (
             <div className="flex justify-center py-12">
@@ -125,11 +175,20 @@ const Home = () => {
       </section>
 
       {/* Products */}
-      <section className="py-16 md:py-20 bg-surface-elevated">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-10">
-            <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Our Products</h2>
-            <p className="text-muted-foreground max-w-md mx-auto">Research-grade peptides and serums.</p>
+      <section className="py-16 md:py-24 bg-surface-elevated relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-64 h-64 bg-teal/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-12">
+            <span className="inline-block text-primary text-sm font-medium tracking-wider uppercase mb-3">
+              Full Catalog
+            </span>
+            <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl mb-4">Our Products</h2>
+            <p className="text-muted-foreground max-w-md mx-auto text-lg">
+              Research-grade peptides and serums with verified purity.
+            </p>
           </div>
           {isLoading ? (
             <div className="flex justify-center py-12">
@@ -148,24 +207,31 @@ const Home = () => {
               </p>
             </div>
           )}
-          <div className="text-center mt-10">
-            <Link to="/shop" className="inline-flex items-center gap-2 text-primary font-medium hover:underline">
-              View All Products <ArrowRight className="h-4 w-4" />
+          <div className="text-center mt-12">
+            <Link 
+              to="/shop" 
+              className="group inline-flex items-center gap-2 bg-charcoal text-white px-8 py-4 rounded-full font-medium hover:bg-charcoal-light transition-all duration-300 hover:shadow-lg"
+            >
+              View All Products 
+              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* Why Shop With Us */}
-      <section className="py-16 md:py-20 bg-surface-elevated">
+      <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-10">
-            <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Why Shop With Us</h2>
-            <p className="text-muted-foreground max-w-lg mx-auto">
+          <div className="text-center mb-12">
+            <span className="inline-block text-primary text-sm font-medium tracking-wider uppercase mb-3">
+              Our Promise
+            </span>
+            <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl mb-4">Why Shop With Us</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
               We're committed to providing the highest quality research compounds with full transparency.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
             {[
             {
               title: "Verified Purity",
@@ -182,16 +248,19 @@ const Home = () => {
               desc: "We supply exclusively for scientific research. All products meet strict quality and documentation standards.",
               icon: FileCheck
             }].
-            map((item) =>
+            map((item, i) =>
             <div
               key={item.title}
-              className="bg-background rounded-xl p-8 border border-border hover:shadow-md transition-shadow">
-              
-                <div className="w-12 h-12 bg-teal-muted rounded-xl flex items-center justify-center mb-5">
-                  <item.icon className="h-6 w-6 text-primary" />
+              className="group relative bg-surface-elevated rounded-2xl p-8 border border-border hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 hover:-translate-y-1"
+            >
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-teal/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="relative">
+                  <div className="w-14 h-14 bg-gradient-to-br from-teal-muted to-primary/10 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <item.icon className="h-7 w-7 text-primary" />
+                  </div>
+                  <h3 className="font-display font-bold text-xl mb-3">{item.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
                 </div>
-                <h3 className="font-display font-bold text-lg mb-2">{item.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
               </div>
             )}
           </div>
@@ -199,28 +268,44 @@ const Home = () => {
       </section>
 
       {/* COA / Transparency */}
-      <section className="py-16 md:py-20">
+      <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
-          <div className="bg-charcoal rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
-            <div className="flex-1">
-              <h2 className="font-display font-bold text-3xl text-primary-foreground mb-4">
-                Full Transparency. Every Batch.
-              </h2>
-              <p className="text-primary-foreground/70 leading-relaxed mb-6">
-                Every product we ship comes with a Certificate of Analysis confirming purity, identity, and composition.
-              </p>
-              <Link
-                to="/certificate-of-analysis"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity">
-                
-                <FileCheck className="h-4 w-4" /> Browse COA Library
-              </Link>
-            </div>
-            <div className="w-full md:w-64 shrink-0">
-              <div className="bg-charcoal-light rounded-xl p-6 text-center border border-primary-foreground/10">
-                <FileCheck className="h-16 w-16 text-teal-light mx-auto mb-3" />
-                <p className="text-primary-foreground font-display font-bold text-2xl">100%</p>
-                <p className="text-primary-foreground/60 text-sm">COA Verified</p>
+          <div className="relative bg-gradient-to-br from-charcoal via-charcoal to-charcoal-light rounded-3xl p-8 md:p-16 overflow-hidden">
+            {/* Decorative elements */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-teal/10 rounded-full blur-3xl" />
+            
+            <div className="relative flex flex-col md:flex-row items-center gap-10 md:gap-16">
+              <div className="flex-1 text-center md:text-left">
+                <span className="inline-block text-teal-light text-sm font-medium tracking-wider uppercase mb-4">
+                  Transparency First
+                </span>
+                <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-white mb-6">
+                  Full Transparency.<br />Every Batch.
+                </h2>
+                <p className="text-white/60 text-lg leading-relaxed mb-8 max-w-lg">
+                  Every product we ship comes with a Certificate of Analysis confirming purity, identity, and composition. No exceptions.
+                </p>
+                <Link
+                  to="/certificate-of-analysis"
+                  className="group inline-flex items-center gap-2 bg-white text-charcoal px-8 py-4 rounded-full font-medium hover:bg-teal-light transition-colors duration-300"
+                >
+                  <FileCheck className="h-5 w-5" /> 
+                  Browse COA Library
+                  <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+              <div className="w-full md:w-72 shrink-0">
+                <div className="relative bg-white/5 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/10">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-teal/20 rounded-2xl opacity-50" />
+                  <div className="relative">
+                    <div className="w-20 h-20 bg-gradient-to-br from-teal-light to-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
+                      <FileCheck className="h-10 w-10 text-white" />
+                    </div>
+                    <p className="text-white font-display font-bold text-4xl mb-1">100%</p>
+                    <p className="text-white/60">COA Verified</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -228,24 +313,38 @@ const Home = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="py-16 md:py-20 bg-surface-elevated">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-10">
-            <h2 className="font-display font-bold text-3xl md:text-4xl mb-3">Trusted by Researchers</h2>
-            <p className="text-muted-foreground">What our customers say about us.</p>
+      <section className="py-16 md:py-24 bg-surface-elevated relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl" />
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-12">
+            <span className="inline-block text-primary text-sm font-medium tracking-wider uppercase mb-3">
+              Testimonials
+            </span>
+            <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl mb-4">Trusted by Researchers</h2>
+            <p className="text-muted-foreground text-lg">What our customers say about us.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((t) =>
-            <div key={t.name} className="bg-background rounded-xl p-6 border border-border">
-                <div className="flex gap-1 mb-4">
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+            {testimonials.map((t, i) =>
+            <div 
+              key={t.name} 
+              className="group bg-background rounded-2xl p-8 border border-border hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300"
+            >
+                <div className="flex gap-1 mb-5">
                   {[...Array(5)].map((_, i) =>
-                <Star key={i} className="h-4 w-4 fill-gold text-gold" />
+                <Star key={i} className="h-5 w-5 fill-gold text-gold" />
                 )}
                 </div>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-4">"{t.text}"</p>
-                <div>
-                  <p className="font-display font-semibold text-sm">{t.name}</p>
-                  <p className="text-xs text-muted-foreground">{t.role}</p>
+                <p className="text-muted-foreground leading-relaxed mb-6">"{t.text}"</p>
+                <div className="flex items-center gap-3 pt-4 border-t border-border">
+                  <div className="w-10 h-10 bg-gradient-to-br from-primary to-teal rounded-full flex items-center justify-center text-white font-semibold text-sm">
+                    {t.name.charAt(0)}
+                  </div>
+                  <div>
+                    <p className="font-display font-semibold">{t.name}</p>
+                    <p className="text-sm text-muted-foreground">{t.role}</p>
+                  </div>
                 </div>
               </div>
             )}
@@ -254,17 +353,26 @@ const Home = () => {
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 md:py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="font-display font-bold text-3xl md:text-4xl mb-4">Ready to Start Your Research?</h2>
-          <p className="text-muted-foreground max-w-md mx-auto mb-8">
+      <section className="py-20 md:py-32 bg-gradient-to-b from-background to-surface-elevated relative overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
+        
+        <div className="container mx-auto px-4 text-center relative z-10">
+          <span className="inline-block text-primary text-sm font-medium tracking-wider uppercase mb-4">
+            Get Started Today
+          </span>
+          <h2 className="font-display font-bold text-4xl md:text-5xl lg:text-6xl mb-6 max-w-3xl mx-auto">
+            Ready to Start Your Research?
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-10">
             Browse our full range of research-grade peptides. Lab-tested, COA-backed, and shipped fast across Australia.
           </p>
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-10 py-4 rounded-lg font-medium text-lg hover:opacity-90 transition-opacity">
-            
-            Shop All Products <ArrowRight className="h-5 w-5" />
+            className="group inline-flex items-center gap-3 bg-gradient-to-r from-primary to-teal text-white px-10 py-5 rounded-full font-medium text-lg hover:shadow-xl hover:shadow-primary/25 hover:scale-105 transition-all duration-300"
+          >
+            Shop All Products 
+            <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
       </section>
