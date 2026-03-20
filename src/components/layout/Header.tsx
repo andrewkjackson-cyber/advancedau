@@ -57,6 +57,7 @@ const Header = () => {
             {[
               { to: "/", label: "Home" },
               { to: "/shop", label: "Shop" },
+              { to: "/research", label: "Research" },
               { to: "/certificate-of-analysis", label: "COA" },
             ].map((item) => (
               <Link 
@@ -156,6 +157,7 @@ const Header = () => {
               {[
                 { to: "/", label: "Home" },
                 { to: "/shop", label: "Shop" },
+                { to: "/research", label: "Research" },
                 { to: "/certificate-of-analysis", label: "COA" },
                 { to: "/contact", label: "Contact" },
                 { to: "/privacy-policy", label: "Privacy" },
