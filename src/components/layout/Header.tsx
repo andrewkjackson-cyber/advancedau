@@ -21,15 +21,15 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Determine text color based on page and scroll state
+  // Determine text color based on scroll state only (transparent at top)
   const getTextColor = () => {
-    if (isHomePage && !isScrolled) return "text-white";
+    if (!isScrolled) return "text-white";
     return "text-foreground";
   };
 
   const getNavLinkClasses = () => {
     const baseClasses = "relative px-4 py-2 text-sm font-medium transition-colors rounded-full";
-    if (isHomePage && !isScrolled) {
+    if (!isScrolled) {
       return `${baseClasses} text-white/90 hover:bg-white/10`;
     }
     return `${baseClasses} text-foreground hover:bg-primary/10`;
@@ -37,7 +37,7 @@ const Header = () => {
 
   const getButtonClasses = () => {
     const baseClasses = "p-2.5 rounded-full transition-all duration-300";
-    if (isHomePage && !isScrolled) {
+    if (!isScrolled) {
       return `${baseClasses} text-white hover:bg-white/10`;
     }
     return `${baseClasses} text-foreground hover:bg-primary/10`;
@@ -54,10 +54,10 @@ const Header = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-500 ${
-        isScrolled || !isHomePage
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        isScrolled
           ? "bg-background/95 backdrop-blur-xl shadow-lg shadow-black/5"
-          : isHomePage ? "bg-transparent" : "bg-background"
+          : "bg-transparent"
       }`}
     >
       <div className="container mx-auto px-4">
