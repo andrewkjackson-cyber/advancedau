@@ -24,15 +24,14 @@ const Layout = ({ children }: LayoutProps) => {
     return () => cancelAnimationFrame(t);
   }, [pathname]);
 
-  const isHomePage = pathname === "/";
-
   return (
     <div className="flex flex-col min-h-screen">
+      <AnnouncementBar />
       <Header />
       <main
         className={`flex-1 transition-all duration-300 ease-out ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-        } ${isHomePage ? "" : "pt-16 md:pt-20"}`}
+        }`}
       >
         {children}
       </main>
