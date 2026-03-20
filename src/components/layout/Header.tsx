@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Search, ShoppingCart, Menu, X, ChevronDown } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import logo from "@/assets/logo.png";
@@ -10,6 +10,8 @@ const Header = () => {
   const [isHelpOpen, setHelpOpen] = useState(false);
   const [isSearchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const { pathname } = useLocation();
+  const isHomePage = pathname === "/";
   const totalItems = useCartStore(state => state.items.reduce((sum, i) => sum + i.quantity, 0));
   const setDrawerOpen = useCartStore(state => state.setDrawerOpen);
 
@@ -18,6 +20,28 @@ const Header = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Determine text color based on page and scroll state
+  const getTextColor = () => {
+    if (isHomePage && !isScrolled) return "text-white";
+    return "text-foreground";
+  };
+
+  const getNavLinkClasses = () => {
+    const baseClasses = "relative px-4 py-2 text-sm font-medium transition-colors rounded-full";
+    if (isHomePage && !isScrolled) {
+      return `${baseClasses} text-white/90 hover:bg-white/10`;
+    }
+    return `${baseClasses} text-foreground hover:bg-primary/10`;
+  };
+
+  const getButtonClasses = () => {
+    const baseClasses = "p-2.5 rounded-full transition-all duration-300";
+    if (isHomePage && !isScrolled) {
+      return `${baseClasses} text-white hover:bg-white/10`;
+    }
+    return `${baseClasses} text-foreground hover:bg-primary/10`;
+  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,10 +54,10 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
-          ? "bg-background/80 backdrop-blur-xl shadow-lg shadow-black/5"
-          : "bg-transparent"
+      className={`sticky top-0 z-50 transition-all duration-500 ${
+        isScrolled || !isHomePage
+          ? "bg-background/95 backdrop-blur-xl shadow-lg shadow-black/5"
+          : isHomePage ? "bg-transparent" : "bg-background"
       }`}
     >
       <div className="container mx-auto px-4">
@@ -46,7 +70,7 @@ const Header = () => {
               )}
             </div>
             <span className={`hidden lg:block font-display font-bold text-lg leading-tight transition-colors duration-300 ${
-              isScrolled ? "text-foreground" : "text-white"
+              getTextColor()
             }`}>
               Advanced Peptides<br />
               <span className="text-primary font-medium text-sm">Australia</span>
@@ -63,17 +87,13 @@ const Header = () => {
               <Link 
                 key={item.to}
                 to={item.to} 
-                className={`relative px-4 py-2 text-sm font-medium transition-colors rounded-full hover:bg-white/10 ${
-                  isScrolled ? "text-foreground hover:bg-primary/10" : "text-white/90"
-                }`}
+                className={getNavLinkClasses()}
               >
                 {item.label}
               </Link>
             ))}
             <div className="relative" onMouseEnter={() => setHelpOpen(true)} onMouseLeave={() => setHelpOpen(false)}>
-              <button className={`px-4 py-2 text-sm font-medium transition-colors rounded-full hover:bg-white/10 flex items-center gap-1 ${
-                isScrolled ? "text-foreground hover:bg-primary/10" : "text-white/90"
-              }`}>
+              <button className={`${getNavLinkClasses()} flex items-center gap-1`}>
                 Help
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${isHelpOpen ? "rotate-180" : ""}`} />
               </button>
@@ -92,22 +112,14 @@ const Header = () => {
           <div className="flex items-center gap-2">
             <button 
               onClick={() => setSearchOpen(!isSearchOpen)} 
-              className={`p-2.5 rounded-full transition-all duration-300 ${
-                isScrolled 
-                  ? "hover:bg-primary/10 text-foreground" 
-                  : "hover:bg-white/10 text-white"
-              }`}
+              className={getButtonClasses()}
               aria-label="Search"
             >
               <Search className="h-5 w-5" />
             </button>
             <button 
               onClick={() => setDrawerOpen(true)} 
-              className={`p-2.5 rounded-full transition-all duration-300 relative ${
-                isScrolled 
-                  ? "hover:bg-primary/10 text-foreground" 
-                  : "hover:bg-white/10 text-white"
-              }`}
+              className={`${getButtonClasses()} relative`}
               aria-label="Open cart"
             >
               <ShoppingCart className="h-5 w-5" />
@@ -119,11 +131,7 @@ const Header = () => {
             </button>
             <button 
               onClick={() => setMobileOpen(!isMobileOpen)} 
-              className={`md:hidden p-2.5 rounded-full transition-all duration-300 ${
-                isScrolled 
-                  ? "hover:bg-primary/10 text-foreground" 
-                  : "hover:bg-white/10 text-white"
-              }`}
+              className={`md:hidden ${getButtonClasses()}`}
               aria-label="Toggle menu"
             >
               {isMobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

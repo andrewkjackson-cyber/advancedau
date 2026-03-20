@@ -29,7 +29,7 @@ const Layout = ({ children }: LayoutProps) => {
       <AnnouncementBar />
       <Header />
       <main
-        className={`flex-1 transition-all duration-300 ease-out pt-0 ${
+        className={`flex-1 transition-all duration-300 ease-out ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
         }`}
       >
