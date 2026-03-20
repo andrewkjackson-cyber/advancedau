@@ -76,7 +76,7 @@ const Home = () => {
             {/* Main Heading */}
             <h1 className="font-display font-bold text-5xl md:text-6xl lg:text-7xl text-white leading-[1.1] mb-6 animate-fade-in-up">
               Premium Peptides for{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-light via-primary to-teal-light bg-[length:200%_auto] animate-gradient">
+              <span className="holographic-text">
                 Advanced Research
               </span>
             </h1>
@@ -91,7 +91,7 @@ const Home = () => {
             <div className="flex flex-wrap justify-center gap-4 animate-fade-in-up animation-delay-200">
               <Link
                 to="/shop"
-                className="group inline-flex items-center gap-2 bg-gradient-to-r from-primary to-teal text-white px-8 py-4 rounded-full font-medium hover:shadow-lg hover:shadow-primary/25 hover:scale-105 transition-all duration-300">
+                className="group inline-flex items-center gap-2 holographic text-white px-8 py-4 rounded-full font-medium hover:shadow-lg hover:shadow-primary/25 hover:scale-105 transition-all duration-300">
                 Shop Now 
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Link>
@@ -122,8 +122,26 @@ const Home = () => {
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
       </section>
 
+      {/* Product Showcase Video */}
+      <section className="pt-4 pb-8 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="max-w-xs mx-auto md:max-w-sm">
+            <div className="relative rounded-2xl overflow-hidden shadow-xl shadow-primary/10 border border-border/50">
+              <video
+                src="/videos/product-showcase.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-auto block"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Trust Icons - Modern Cards */}
-      <section className="py-16 bg-background">
+      <section className="py-12 bg-background">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {trustFeatures.map((f, i) =>

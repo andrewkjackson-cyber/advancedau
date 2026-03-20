@@ -62,9 +62,9 @@ const Header = () => {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
-          <Link to="/" className="flex items-center gap-3 shrink-0 group">
-            <div className="relative">
-              <img src={logo} alt="Advanced Peptides Australia" className="h-10 md:h-12 w-auto transition-transform group-hover:scale-105" />
+          <Link to="/" className="flex items-center gap-3 shrink-0 group cursor-pointer">
+            <div className="relative cursor-pointer">
+              <img src={logo} alt="Advanced Peptides Australia" className="h-10 md:h-12 w-auto transition-transform group-hover:scale-105 cursor-pointer" />
               {isScrolled && (
                 <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full -z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
               )}
