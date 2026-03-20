@@ -36,7 +36,7 @@ const ShopifyProductCard = ({ product }: ShopifyProductCardProps) => {
   };
 
   return (
-    <div className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg transition-all duration-300">
+    <div className="group glass rounded-2xl overflow-hidden hover:shadow-xl hover:scale-[1.02] transition-all duration-300">
       <Link to={`/product/${node.handle}`} className="relative block aspect-square overflow-hidden bg-surface-elevated">
         {image ? (
           <img

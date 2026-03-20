@@ -63,6 +63,10 @@ export default {
         gold: "hsl(var(--gold))",
         success: "hsl(var(--success))",
         warning: "hsl(var(--warning))",
+        electric: {
+          DEFAULT: "hsl(var(--electric))",
+          muted: "hsl(var(--electric-muted))",
+        },
         surface: {
           elevated: "hsl(var(--surface-elevated))",
           sunken: "hsl(var(--surface-sunken))",
