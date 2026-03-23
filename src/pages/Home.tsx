@@ -172,7 +172,11 @@ const Home = () => {
 
       <section className="relative py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0">
-          <AutoplayBackgroundVideo src="/videos/product-showcase-2-v2.mp4" className="w-full h-full object-cover" />
+          <AutoplayBackgroundVideo
+            src="/videos/product-showcase-2-v2.mp4"
+            mobileSrc="/videos/product-showcase-2-mobile.gif"
+            className="w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-charcoal/60" />
         </div>
         <div className="container mx-auto px-4 relative z-10 text-center">
