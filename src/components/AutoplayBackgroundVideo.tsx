@@ -2,10 +2,11 @@ import { useEffect, useRef } from "react";
 
 type AutoplayBackgroundVideoProps = {
   src: string;
+  mobileSrc?: string;
   className?: string;
 };
 
-const AutoplayBackgroundVideo = ({ src, className }: AutoplayBackgroundVideoProps) => {
+const AutoplayBackgroundVideo = ({ src, mobileSrc, className }: AutoplayBackgroundVideoProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -26,7 +27,7 @@ const AutoplayBackgroundVideo = ({ src, className }: AutoplayBackgroundVideoProp
       try {
         await video.play();
       } catch {
-        // Ignore autoplay rejections; observer below retries when visible.
+        // Ignore autoplay rejections; mobile uses animated image fallback instead.
       }
     };
 
@@ -50,22 +51,25 @@ const AutoplayBackgroundVideo = ({ src, className }: AutoplayBackgroundVideoProp
   }, []);
 
   return (
-    <video
-      ref={videoRef}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="auto"
-      disablePictureInPicture
-      disableRemotePlayback
-      className={className}
-      onCanPlay={() => {
-        void videoRef.current?.play().catch(() => {});
-      }}
-    >
-      <source src={src} type="video/mp4" />
-    </video>
+    <>
+      {mobileSrc ? <img src={mobileSrc} alt="" aria-hidden="true" className={`${className} md:hidden`} /> : null}
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        disablePictureInPicture
+        disableRemotePlayback
+        className={mobileSrc ? `${className} hidden md:block` : className}
+        onCanPlay={() => {
+          void videoRef.current?.play().catch(() => {});
+        }}
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+    </>
   );
 };
 
