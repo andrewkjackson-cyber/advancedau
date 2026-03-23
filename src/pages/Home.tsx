@@ -126,19 +126,19 @@ const Home = () => {
 
       {/* Video Background Section */}
       <section className="relative py-20 md:py-32 overflow-hidden">
-        {/* Video Background */}
         <div className="absolute inset-0">
           <video
-            src="/videos/product-showcase.mp4"
             autoPlay
             muted
             loop
             playsInline
+            preload="metadata"
             className="w-full h-full object-cover"
-          />
+          >
+            <source src="/videos/product-showcase.mp4" type="video/mp4" />
+          </video>
           <div className="absolute inset-0 bg-charcoal/70" />
         </div>
-        {/* Content */}
         <div className="container mx-auto px-4 relative z-10 text-center">
           <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-4">
             Premium Quality Peptides
@@ -184,6 +184,37 @@ const Home = () => {
               View All Products <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Video Section 2 */}
+      <section className="relative py-20 md:py-32 overflow-hidden">
+        <div className="absolute inset-0">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="w-full h-full object-cover"
+          >
+            <source src="/videos/product-showcase-2.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-charcoal/60" />
+        </div>
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-4">
+            Trusted by Researchers Australia-Wide
+          </h2>
+          <p className="text-white/70 max-w-md mx-auto mb-8">
+            Every batch tested. Every product verified. Your research deserves the best.
+          </p>
+          <Link
+            to="/certificate-of-analysis"
+            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:opacity-90 transition-opacity"
+          >
+            <FileCheck className="h-4 w-4" /> View COA Library
+          </Link>
         </div>
       </section>
 
