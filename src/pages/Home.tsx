@@ -171,56 +171,6 @@ const Home = () => {
               {remainingProducts.map((p) => (
                 <ShopifyProductCard key={p.node.id} product={p} />
               ))}
-              {/* Static Product: KLOW */}
-              <div className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg transition-all duration-300">
-                <Link to="/shop" className="relative block aspect-square overflow-hidden bg-surface-elevated">
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-teal-muted to-primary/10">
-                    <span className="font-display font-bold text-2xl text-primary">KLOW</span>
-                  </div>
-                </Link>
-                <div className="p-4">
-                  <Link to="/shop">
-                    <h3 className="font-display font-semibold text-sm mb-1 group-hover:text-primary transition-colors">
-                      KLOW
-                    </h3>
-                  </Link>
-                  <div className="flex items-center justify-between mt-2">
-                    <span className="font-display font-bold text-lg">$ 189.99</span>
-                    <button
-                      onClick={() => window.location.href = '/shop'}
-                      className="p-2.5 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
-                      aria-label="Add KLOW to cart"
-                    >
-                      <ShoppingCart className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-              {/* Static Product: CJC + Ipamorelin */}
-              <div className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-lg transition-all duration-300">
-                <Link to="/shop" className="relative block aspect-square overflow-hidden bg-surface-elevated">
-                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-teal-muted to-primary/10">
-                    <span className="font-display font-bold text-xl text-primary text-center px-2">CJC +<br/>Ipamorelin</span>
-                  </div>
-                </Link>
-                <div className="p-4">
-                  <Link to="/shop">
-                    <h3 className="font-display font-semibold text-sm mb-1 group-hover:text-primary transition-colors">
-                      CJC + Ipamorelin
-                    </h3>
-                  </Link>
-                  <div className="flex items-center justify-between mt-2">
-                    <span className="font-display font-bold text-lg">$ 89.99</span>
-                    <button
-                      onClick={() => window.location.href = '/shop'}
-                      className="p-2.5 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
-                      aria-label="Add CJC + Ipamorelin to cart"
-                    >
-                      <ShoppingCart className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              </div>
             </div>
           ) : (
             <div className="text-center py-12">
