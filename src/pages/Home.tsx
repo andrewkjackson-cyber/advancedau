@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Truck, FlaskConical, ShieldCheck, BadgeCheck, Star, ArrowRight, FileCheck, Loader2 } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
