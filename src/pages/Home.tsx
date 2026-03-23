@@ -138,11 +138,12 @@ const Home = () => {
       <section className="relative py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0">
           <video
+            ref={videoRef1}
             autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             className="w-full h-full object-cover"
           >
             <source src="/videos/product-showcase.mp4" type="video/mp4" />
