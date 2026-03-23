@@ -50,7 +50,20 @@ const AutoplayBackgroundVideo = ({ src, className }: AutoplayBackgroundVideoProp
   }, []);
 
   return (
-    <video ref={videoRef} muted loop playsInline preload="auto" className={className}>
+    <video
+      ref={videoRef}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      disablePictureInPicture
+      disableRemotePlayback
+      className={className}
+      onCanPlay={() => {
+        void videoRef.current?.play().catch(() => {});
+      }}
+    >
       <source src={src} type="video/mp4" />
     </video>
   );
