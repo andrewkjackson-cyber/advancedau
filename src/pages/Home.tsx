@@ -1,4 +1,4 @@
-import { useMemo, useEffect, useRef } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Truck, FlaskConical, ShieldCheck, BadgeCheck, Star, ArrowRight, FileCheck, Loader2 } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
@@ -6,59 +6,44 @@ import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
 
 const trustFeatures = [
-{ icon: Truck, title: "Fast AU Shipping", desc: "Express delivery Australia-wide" },
-{ icon: FlaskConical, title: "Lab-Tested Purity", desc: "HPLC verified, COA backed" },
-{ icon: BadgeCheck, title: "Australian Owned", desc: "Local team, local support" },
-{ icon: ShieldCheck, title: "Secure Payment", desc: "Encrypted, safe checkout" }];
-
+  { icon: Truck, title: "Fast AU Shipping", desc: "Express delivery Australia-wide" },
+  { icon: FlaskConical, title: "Lab-Tested Purity", desc: "HPLC verified, COA backed" },
+  { icon: BadgeCheck, title: "Australian Owned", desc: "Local team, local support" },
+  { icon: ShieldCheck, title: "Secure Payment", desc: "Encrypted, safe checkout" },
+];
 
 const testimonials = [
-{
-  name: "Dr. R. Mitchell",
-  role: "Research Scientist",
-  text: "Consistently high purity across all batches. The COAs are thorough and the shipping is always prompt."
-},
-{
-  name: "Lab Solutions Pty Ltd",
-  role: "Research Laboratory",
-  text: "Reliable supplier with excellent quality control. We've been ordering regularly for over a year."
-},
-{
-  name: "A. Chen",
-  role: "PhD Candidate",
-  text: "Best peptide supplier in Australia. Fast shipping, great communication, and verified products."
-}];
-
+  {
+    name: "Dr. R. Mitchell",
+    role: "Research Scientist",
+    text: "Consistently high purity across all batches. The COAs are thorough and the shipping is always prompt.",
+  },
+  {
+    name: "Lab Solutions Pty Ltd",
+    role: "Research Laboratory",
+    text: "Reliable supplier with excellent quality control. We've been ordering regularly for over a year.",
+  },
+  {
+    name: "A. Chen",
+    role: "PhD Candidate",
+    text: "Best peptide supplier in Australia. Fast shipping, great communication, and verified products.",
+  },
+];
 
 const Home = () => {
   const { data: products = [], isLoading } = useShopifyProducts(50);
-  const videoRef1 = useRef<HTMLVideoElement>(null);
-  const videoRef2 = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
-    [videoRef1, videoRef2].forEach(ref => {
-      if (ref.current) {
-        ref.current.play().catch(() => {});
-      }
-    });
-  }, []);
-
-  // Most Popular: Reta, GHK-Cu, GHK Serum, Melanotan II
-  const popularHandles = ['retatrutide-10mg', 'ghk-cu-50mg', 'ghk-cu-serum-30ml', 'melanotan-ii-10mg'];
+  const popularHandles = ["retatrutide-10mg", "ghk-cu-50mg", "ghk-cu-serum-30ml", "melanotan-ii-10mg"];
   const popularProducts = useMemo(() => {
-    return popularHandles
-      .map(h => products.find(p => p.node.handle === h))
-      .filter(Boolean) as typeof products;
+    return popularHandles.map((h) => products.find((p) => p.node.handle === h)).filter(Boolean) as typeof products;
   }, [products]);
 
-  // Remaining products for "Our Products" section (excluding popular ones)
   const remainingProducts = useMemo(() => {
-    return products.filter(p => !popularHandles.includes(p.node.handle)).slice(0, 6);
+    return products.filter((p) => !popularHandles.includes(p.node.handle)).slice(0, 6);
   }, [products]);
 
   return (
     <>
-      {/* Hero */}
       <section className="relative min-h-[70vh] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <img src={heroBg} alt="" className="w-full h-full object-cover" />
@@ -79,14 +64,14 @@ const Home = () => {
             <div className="flex flex-wrap gap-4">
               <Link
                 to="/shop"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:opacity-90 transition-opacity">
-                
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:opacity-90 transition-opacity"
+              >
                 Shop Now <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/certificate-of-analysis"
-                className="inline-flex items-center gap-2 border border-primary-foreground/30 text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:bg-primary-foreground/10 transition-colors">
-                
+                className="inline-flex items-center gap-2 border border-primary-foreground/30 text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:bg-primary-foreground/10 transition-colors"
+              >
                 <FileCheck className="h-4 w-4" /> View COAs
               </Link>
             </div>
@@ -94,12 +79,11 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Trust Icons */}
       <section className="py-12 bg-surface-elevated border-b border-border">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-            {trustFeatures.map((f) =>
-            <div key={f.title} className="flex flex-col items-center text-center gap-3">
+            {trustFeatures.map((f) => (
+              <div key={f.title} className="flex flex-col items-center text-center gap-3">
                 <div className="w-12 h-12 bg-teal-muted rounded-xl flex items-center justify-center">
                   <f.icon className="h-6 w-6 text-primary" />
                 </div>
@@ -108,12 +92,11 @@ const Home = () => {
                   <p className="text-xs text-muted-foreground mt-0.5">{f.desc}</p>
                 </div>
               </div>
-            )}
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Most Popular */}
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
@@ -134,13 +117,12 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Video Background Section */}
       <section className="relative py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0">
           <video
-            ref={videoRef1}
             autoPlay
             muted
+            defaultMuted
             loop
             playsInline
             preload="auto"
@@ -151,9 +133,7 @@ const Home = () => {
           <div className="absolute inset-0 bg-charcoal/70" />
         </div>
         <div className="container mx-auto px-4 relative z-10 text-center">
-          <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-4">
-            Premium Quality Peptides
-          </h2>
+          <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-4">Premium Quality Peptides</h2>
           <p className="text-white/70 max-w-md mx-auto mb-8">
             Lab-tested, verified purity. Trusted by researchers across Australia.
           </p>
@@ -166,7 +146,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Products */}
       <section className="py-16 md:py-20 bg-surface-elevated">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
@@ -185,9 +164,7 @@ const Home = () => {
             </div>
           ) : (
             <div className="text-center py-12">
-              <p className="text-muted-foreground">
-                No products yet. Products will appear here once added to the store.
-              </p>
+              <p className="text-muted-foreground">No products yet. Products will appear here once added to the store.</p>
             </div>
           )}
           <div className="text-center mt-10">
@@ -198,13 +175,12 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Video Section 2 */}
       <section className="relative py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0">
           <video
-            ref={videoRef2}
             autoPlay
             muted
+            defaultMuted
             loop
             playsInline
             preload="auto"
@@ -230,7 +206,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Why Shop With Us */}
       <section className="py-16 md:py-20 bg-surface-elevated">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
@@ -241,52 +216,46 @@ const Home = () => {
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-            {
-              title: "Verified Purity",
-              desc: "Every batch undergoes rigorous HPLC testing. Results published in our COA library for full transparency.",
-              icon: FlaskConical
-            },
-            {
-              title: "Australian Owned & Operated",
-              desc: "Local team, local support, and fast Australia-wide shipping with proper cold-chain packaging.",
-              icon: BadgeCheck
-            },
-            {
-              title: "Research-First Approach",
-              desc: "We supply exclusively for scientific research. All products meet strict quality and documentation standards.",
-              icon: FileCheck
-            }].
-            map((item) =>
-            <div
-              key={item.title}
-              className="bg-background rounded-xl p-8 border border-border hover:shadow-md transition-shadow">
-              
+              {
+                title: "Verified Purity",
+                desc: "Every batch undergoes rigorous HPLC testing. Results published in our COA library for full transparency.",
+                icon: FlaskConical,
+              },
+              {
+                title: "Australian Owned & Operated",
+                desc: "Local team, local support, and fast Australia-wide shipping with proper cold-chain packaging.",
+                icon: BadgeCheck,
+              },
+              {
+                title: "Research-First Approach",
+                desc: "We supply exclusively for scientific research. All products meet strict quality and documentation standards.",
+                icon: FileCheck,
+              },
+            ].map((item) => (
+              <div key={item.title} className="bg-background rounded-xl p-8 border border-border hover:shadow-md transition-shadow">
                 <div className="w-12 h-12 bg-teal-muted rounded-xl flex items-center justify-center mb-5">
                   <item.icon className="h-6 w-6 text-primary" />
                 </div>
                 <h3 className="font-display font-bold text-lg mb-2">{item.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
               </div>
-            )}
+            ))}
           </div>
         </div>
       </section>
 
-      {/* COA / Transparency */}
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-4">
           <div className="bg-charcoal rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
             <div className="flex-1">
-              <h2 className="font-display font-bold text-3xl text-primary-foreground mb-4">
-                Full Transparency. Every Batch.
-              </h2>
+              <h2 className="font-display font-bold text-3xl text-primary-foreground mb-4">Full Transparency. Every Batch.</h2>
               <p className="text-primary-foreground/70 leading-relaxed mb-6">
                 Every product we ship comes with a Certificate of Analysis confirming purity, identity, and composition.
               </p>
               <Link
                 to="/certificate-of-analysis"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity">
-                
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity"
+              >
                 <FileCheck className="h-4 w-4" /> Browse COA Library
               </Link>
             </div>
@@ -301,7 +270,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Testimonials */}
       <section className="py-16 md:py-20 bg-surface-elevated">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
@@ -309,12 +277,12 @@ const Home = () => {
             <p className="text-muted-foreground">What our customers say about us.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((t) =>
-            <div key={t.name} className="bg-background rounded-xl p-6 border border-border">
+            {testimonials.map((t) => (
+              <div key={t.name} className="bg-background rounded-xl p-6 border border-border">
                 <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, i) =>
-                <Star key={i} className="h-4 w-4 fill-gold text-gold" />
-                )}
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-gold text-gold" />
+                  ))}
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">"{t.text}"</p>
                 <div>
@@ -322,12 +290,11 @@ const Home = () => {
                   <p className="text-xs text-muted-foreground">{t.role}</p>
                 </div>
               </div>
-            )}
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Final CTA */}
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-display font-bold text-3xl md:text-4xl mb-4">Ready to Start Your Research?</h2>
@@ -336,14 +303,14 @@ const Home = () => {
           </p>
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-10 py-4 rounded-lg font-medium text-lg hover:opacity-90 transition-opacity">
-            
+            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-10 py-4 rounded-lg font-medium text-lg hover:opacity-90 transition-opacity"
+          >
             Shop All Products <ArrowRight className="h-5 w-5" />
           </Link>
         </div>
       </section>
-    </>);
-
+    </>
+  );
 };
 
 export default Home;
