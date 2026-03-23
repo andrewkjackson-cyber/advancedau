@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Truck, FlaskConical, ShieldCheck, BadgeCheck, Star, ArrowRight, FileCheck, Loader2 } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
@@ -32,6 +32,16 @@ const testimonials = [
 
 const Home = () => {
   const { data: products = [], isLoading } = useShopifyProducts(50);
+  const videoRef1 = useRef<HTMLVideoElement>(null);
+  const videoRef2 = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    [videoRef1, videoRef2].forEach(ref => {
+      if (ref.current) {
+        ref.current.play().catch(() => {});
+      }
+    });
+  }, []);
 
   // Most Popular: Reta, GHK-Cu, GHK Serum, Melanotan II
   const popularHandles = ['retatrutide-10mg', 'ghk-cu-50mg', 'ghk-cu-serum-30ml', 'melanotan-ii-10mg'];
@@ -128,11 +138,12 @@ const Home = () => {
       <section className="relative py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0">
           <video
+            ref={videoRef1}
             autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             className="w-full h-full object-cover"
           >
             <source src="/videos/product-showcase.mp4" type="video/mp4" />
@@ -191,11 +202,12 @@ const Home = () => {
       <section className="relative py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0">
           <video
+            ref={videoRef2}
             autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             className="w-full h-full object-cover"
           >
             <source src="/videos/product-showcase-2.mp4" type="video/mp4" />
