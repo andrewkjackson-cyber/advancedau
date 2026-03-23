@@ -119,15 +119,7 @@ const Home = () => {
 
       <section className="relative py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0">
-          <video
-            autoPlay
-            muted
-            defaultMuted
-            loop
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover"
-          >
+          <video autoPlay muted loop playsInline preload="auto" className="w-full h-full object-cover">
             <source src="/videos/product-showcase.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-charcoal/70" />
@@ -177,15 +169,7 @@ const Home = () => {
 
       <section className="relative py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0">
-          <video
-            autoPlay
-            muted
-            defaultMuted
-            loop
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover"
-          >
+          <video autoPlay muted loop playsInline preload="auto" className="w-full h-full object-cover">
             <source src="/videos/product-showcase-2.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-charcoal/60" />
