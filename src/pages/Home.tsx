@@ -32,6 +32,16 @@ const testimonials = [
 
 const Home = () => {
   const { data: products = [], isLoading } = useShopifyProducts(50);
+  const videoRef1 = useRef<HTMLVideoElement>(null);
+  const videoRef2 = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    [videoRef1, videoRef2].forEach(ref => {
+      if (ref.current) {
+        ref.current.play().catch(() => {});
+      }
+    });
+  }, []);
 
   // Most Popular: Reta, GHK-Cu, GHK Serum, Melanotan II
   const popularHandles = ['retatrutide-10mg', 'ghk-cu-50mg', 'ghk-cu-serum-30ml', 'melanotan-ii-10mg'];
