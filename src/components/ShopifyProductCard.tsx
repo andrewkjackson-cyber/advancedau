@@ -22,6 +22,7 @@ const ShopifyProductCard = ({ product }: ShopifyProductCardProps) => {
     : 0;
   const available = variant?.availableForSale ?? true;
   const currency = node.priceRange.minVariantPrice.currencyCode;
+  const hasMultipleVariants = node.variants.edges.length > 1 && !(node.variants.edges.length === 1 && node.variants.edges[0]?.node.title === "Default Title");
 
   const handleAddToCart = async () => {
     if (!variant) return;
