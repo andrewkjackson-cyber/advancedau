@@ -22,6 +22,7 @@ const ShopifyProductCard = ({ product }: ShopifyProductCardProps) => {
     : 0;
   const available = variant?.availableForSale ?? true;
   const currency = node.priceRange.minVariantPrice.currencyCode;
+  const hasMultipleVariants = node.variants.edges.length > 1 && !(node.variants.edges.length === 1 && node.variants.edges[0]?.node.title === "Default Title");
 
   const handleAddToCart = async () => {
     if (!variant) return;
@@ -70,12 +71,21 @@ const ShopifyProductCard = ({ product }: ShopifyProductCardProps) => {
             {node.title}
           </h3>
         </Link>
+        {hasMultipleVariants && (
+          <div className="flex flex-wrap gap-1 mt-1.5 mb-2">
+            {node.variants.edges.map(v => (
+              <span key={v.node.id} className="text-[11px] px-2 py-0.5 rounded-md bg-muted text-muted-foreground font-medium">
+                {v.node.title}
+              </span>
+            ))}
+          </div>
+        )}
         <div className="flex items-center justify-between mt-2">
           <div className="flex items-center gap-2">
             <span className="font-display font-bold text-lg">
-              {currency === 'AUD' ? '$' : currency} {price.toFixed(2)}
+              {hasMultipleVariants ? `From $${price.toFixed(2)}` : `${currency === 'AUD' ? '$' : currency} ${price.toFixed(2)}`}
             </span>
-            {discount > 0 && (
+            {!hasMultipleVariants && discount > 0 && (
               <span className="text-sm text-muted-foreground line-through">
                 ${compareAtPrice.toFixed(2)}
               </span>
