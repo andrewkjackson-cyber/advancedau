@@ -39,7 +39,7 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link to="/" className="flex items-center gap-2 shrink-0 cursor-pointer">
-            <img src={logo} alt="Advanced Peptides Australia" className="h-14 md:h-16 w-auto cursor-pointer hover:opacity-80 transition-opacity" />
+            <img src={logo} alt="Advanced Peptides Australia" className="h-22 md:h-24 w-auto cursor-pointer hover:opacity-80 transition-opacity" />
             <span className="hidden lg:block font-display font-bold text-lg text-foreground leading-tight">
               Advanced Peptides<br />
               <span className="text-primary font-medium text-sm">Australia</span>
