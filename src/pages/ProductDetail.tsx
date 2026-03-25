@@ -42,7 +42,8 @@ const ProductDetail = () => {
   }
 
   const variant = product.variants.edges[selectedVariantIdx]?.node;
-  const image = product.images.edges[0]?.node;
+  const variantImage = variant?.image;
+  const image = variantImage || product.images.edges[0]?.node;
   const price = variant ? parseFloat(variant.price.amount) : 0;
   const compareAtPrice = variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : 0;
   const discount = compareAtPrice > price ? Math.round(((compareAtPrice - price) / compareAtPrice) * 100) : 0;
