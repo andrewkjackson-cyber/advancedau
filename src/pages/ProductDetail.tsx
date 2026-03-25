@@ -43,7 +43,13 @@ const ProductDetail = () => {
 
   const variant = product.variants.edges[selectedVariantIdx]?.node;
   const variantImage = variant?.image;
-  const image = variantImage || product.images.edges[0]?.node;
+  // Try variant image first, then match by alt text containing variant title, then fallback to first image
+  const matchedImage = variantImage 
+    || product.images.edges.find(img => 
+      variant && img.node.altText?.toLowerCase().includes(variant.title.toLowerCase())
+    )?.node
+    || product.images.edges[0]?.node;
+  const image = matchedImage;
   const price = variant ? parseFloat(variant.price.amount) : 0;
   const compareAtPrice = variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : 0;
   const discount = compareAtPrice > price ? Math.round(((compareAtPrice - price) / compareAtPrice) * 100) : 0;
