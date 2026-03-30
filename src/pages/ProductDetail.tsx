@@ -322,7 +322,7 @@ const ProductDetail = () => {
               <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
               <>
-                <ShoppingCart className="h-5 w-5" /> {isPreorder && !available ? 'Pre-order' : 'Add to Cart'} — {currency === 'AUD' ? '$' : currency}{totalPrice.toFixed(2)}
+                <ShoppingCart className="h-5 w-5" /> {isPreorder ? 'Pre-order' : 'Add to Cart'} — {currency === 'AUD' ? '$' : currency}{totalPrice.toFixed(2)}
               </>
             )}
           </button>
