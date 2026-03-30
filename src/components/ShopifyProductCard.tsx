@@ -7,6 +7,8 @@ interface ShopifyProductCardProps {
   product: ShopifyProduct;
 }
 
+const PREORDER_HANDLES = ["tirzepatide-10mg", "semaglutide-5mg"];
+
 const ShopifyProductCard = ({ product }: ShopifyProductCardProps) => {
   const addItem = useCartStore(state => state.addItem);
   const isLoading = useCartStore(state => state.isLoading);
@@ -23,6 +25,7 @@ const ShopifyProductCard = ({ product }: ShopifyProductCardProps) => {
   const available = variant?.availableForSale ?? true;
   const currency = node.priceRange.minVariantPrice.currencyCode;
   const hasMultipleVariants = node.variants.edges.length > 1 && !(node.variants.edges.length === 1 && node.variants.edges[0]?.node.title === "Default Title");
+  const isPreorder = PREORDER_HANDLES.includes(node.handle);
 
   const handleAddToCart = async () => {
     if (!variant) return;
@@ -56,7 +59,12 @@ const ShopifyProductCard = ({ product }: ShopifyProductCardProps) => {
             {discount}% OFF
           </span>
         )}
-        {!available && (
+        {isPreorder && (
+          <span className="absolute top-3 right-3 bg-amber-500 text-white text-xs font-bold px-2.5 py-1 rounded-md">
+            PRE-ORDER
+          </span>
+        )}
+        {!available && !isPreorder && (
           <div className="absolute inset-0 bg-foreground/50 flex items-center justify-center">
             <span className="bg-background text-foreground text-sm font-medium px-4 py-2 rounded-lg">
               Out of Stock
@@ -91,12 +99,12 @@ const ShopifyProductCard = ({ product }: ShopifyProductCardProps) => {
               </span>
             )}
           </div>
-          {available && (
+          {(available || isPreorder) && (
             <button
               onClick={handleAddToCart}
               disabled={isLoading}
               className="p-2.5 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
-              aria-label={`Add ${node.title} to cart`}
+              aria-label={`${isPreorder ? 'Pre-order' : 'Add'} ${node.title} to cart`}
             >
               <ShoppingCart className="h-4 w-4" />
             </button>

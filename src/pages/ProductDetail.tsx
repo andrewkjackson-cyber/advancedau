@@ -5,6 +5,8 @@ import { useShopifyProduct, useShopifyProducts } from "@/hooks/useShopifyProduct
 import { useCartStore } from "@/stores/cartStore";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
 
+const PREORDER_HANDLES = ["tirzepatide-10mg", "semaglutide-5mg"];
+
 const ProductDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const { data: product, isLoading, error } = useShopifyProduct(slug || "");
@@ -51,6 +53,7 @@ const ProductDetail = () => {
   const compareAtPrice = variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : 0;
   const discount = compareAtPrice > price ? Math.round(((compareAtPrice - price) / compareAtPrice) * 100) : 0;
   const available = variant?.availableForSale ?? false;
+  const isPreorder = PREORDER_HANDLES.includes(product.handle);
   const currency = variant?.price.currencyCode || 'AUD';
   const related = allProducts.filter(p => p.node.handle !== product.handle).slice(0, 4);
 
@@ -144,8 +147,10 @@ const ProductDetail = () => {
 
             {/* Stock */}
             <div className="flex items-center gap-2 mb-6">
-              <div className={`w-2 h-2 rounded-full ${available ? "bg-success" : "bg-destructive"}`} />
-              <span className="text-sm font-medium">{available ? "In Stock" : "Out of Stock"}</span>
+              <div className={`w-2 h-2 rounded-full ${available ? "bg-success" : isPreorder ? "bg-amber-500" : "bg-destructive"}`} />
+              <span className="text-sm font-medium">
+                {available ? "In Stock" : isPreorder ? "Pre-order" : "Out of Stock"}
+              </span>
             </div>
 
             {/* Variant selector */}
@@ -180,8 +185,15 @@ const ProductDetail = () => {
             )}
 
             {/* Quantity & ATC */}
-            {available && (
+            {(available || isPreorder) && (
               <div className="space-y-3 mb-6">
+                {isPreorder && !available && (
+                  <div className="p-3 bg-amber-500/10 rounded-lg border border-amber-500/30">
+                    <p className="text-xs text-amber-600 dark:text-amber-400 font-medium">
+                      ⏳ Pre-order: This item is currently being restocked. Please allow 7–14 business days for delivery.
+                    </p>
+                  </div>
+                )}
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-medium">Qty:</span>
                   <div className="flex items-center border border-border rounded-lg">
@@ -243,7 +255,7 @@ const ProductDetail = () => {
                     <Loader2 className="h-5 w-5 animate-spin" />
                   ) : (
                     <>
-                      <ShoppingCart className="h-5 w-5" /> Add to Cart — {currency === 'AUD' ? '$' : currency}{totalPrice.toFixed(2)}
+                      <ShoppingCart className="h-5 w-5" /> {isPreorder && !available ? 'Pre-order' : 'Add to Cart'} — {currency === 'AUD' ? '$' : currency}{totalPrice.toFixed(2)}
                     </>
                   )}
                 </button>
@@ -299,7 +311,7 @@ const ProductDetail = () => {
       </div>
 
       {/* Mobile sticky ATC */}
-      {available && (
+      {(available || isPreorder) && (
         <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border p-4 md:hidden z-40">
           <button
             onClick={handleAddToCart}
@@ -310,7 +322,7 @@ const ProductDetail = () => {
               <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
               <>
-                <ShoppingCart className="h-5 w-5" /> Add to Cart — {currency === 'AUD' ? '$' : currency}{totalPrice.toFixed(2)}
+                <ShoppingCart className="h-5 w-5" /> {isPreorder && !available ? 'Pre-order' : 'Add to Cart'} — {currency === 'AUD' ? '$' : currency}{totalPrice.toFixed(2)}
               </>
             )}
           </button>
