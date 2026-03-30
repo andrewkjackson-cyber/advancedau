@@ -147,8 +147,10 @@ const ProductDetail = () => {
 
             {/* Stock */}
             <div className="flex items-center gap-2 mb-6">
-              <div className={`w-2 h-2 rounded-full ${available ? "bg-success" : "bg-destructive"}`} />
-              <span className="text-sm font-medium">{available ? "In Stock" : "Out of Stock"}</span>
+              <div className={`w-2 h-2 rounded-full ${available ? "bg-success" : isPreorder ? "bg-amber-500" : "bg-destructive"}`} />
+              <span className="text-sm font-medium">
+                {available ? "In Stock" : isPreorder ? "Pre-order" : "Out of Stock"}
+              </span>
             </div>
 
             {/* Variant selector */}
