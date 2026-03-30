@@ -147,9 +147,9 @@ const ProductDetail = () => {
 
             {/* Stock */}
             <div className="flex items-center gap-2 mb-6">
-              <div className={`w-2 h-2 rounded-full ${available ? "bg-success" : isPreorder ? "bg-amber-500" : "bg-destructive"}`} />
+              <div className={`w-2 h-2 rounded-full ${isPreorder ? "bg-amber-500" : available ? "bg-success" : "bg-destructive"}`} />
               <span className="text-sm font-medium">
-                {available ? "In Stock" : isPreorder ? "Pre-order" : "Out of Stock"}
+                {isPreorder ? "Pre-order" : available ? "In Stock" : "Out of Stock"}
               </span>
             </div>
 
@@ -187,7 +187,7 @@ const ProductDetail = () => {
             {/* Quantity & ATC */}
             {(available || isPreorder) && (
               <div className="space-y-3 mb-6">
-                {isPreorder && !available && (
+                {isPreorder && (
                   <div className="p-3 bg-amber-500/10 rounded-lg border border-amber-500/30">
                     <p className="text-xs text-amber-600 dark:text-amber-400 font-medium">
                       ⏳ Pre-order: This item is currently being restocked. Please allow 7–14 business days for delivery.
@@ -255,7 +255,7 @@ const ProductDetail = () => {
                     <Loader2 className="h-5 w-5 animate-spin" />
                   ) : (
                     <>
-                      <ShoppingCart className="h-5 w-5" /> {isPreorder && !available ? 'Pre-order' : 'Add to Cart'} — {currency === 'AUD' ? '$' : currency}{totalPrice.toFixed(2)}
+                    <ShoppingCart className="h-5 w-5" /> {isPreorder ? 'Pre-order' : 'Add to Cart'} — {currency === 'AUD' ? '$' : currency}{totalPrice.toFixed(2)}
                     </>
                   )}
                 </button>
@@ -322,7 +322,7 @@ const ProductDetail = () => {
               <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
               <>
-                <ShoppingCart className="h-5 w-5" /> {isPreorder && !available ? 'Pre-order' : 'Add to Cart'} — {currency === 'AUD' ? '$' : currency}{totalPrice.toFixed(2)}
+                <ShoppingCart className="h-5 w-5" /> {isPreorder ? 'Pre-order' : 'Add to Cart'} — {currency === 'AUD' ? '$' : currency}{totalPrice.toFixed(2)}
               </>
             )}
           </button>
