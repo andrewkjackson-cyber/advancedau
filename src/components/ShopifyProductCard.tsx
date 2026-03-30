@@ -7,7 +7,7 @@ interface ShopifyProductCardProps {
   product: ShopifyProduct;
 }
 
-const PREORDER_HANDLES = ["tirzepatide-10mg", "semaglutide-5mg"];
+const PREORDER_HANDLES = ["tirzepatide-10mg", "semaglutide-20mg"];
 
 const ShopifyProductCard = ({ product }: ShopifyProductCardProps) => {
   const addItem = useCartStore(state => state.addItem);
