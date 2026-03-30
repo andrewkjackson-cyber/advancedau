@@ -311,7 +311,7 @@ const ProductDetail = () => {
       </div>
 
       {/* Mobile sticky ATC */}
-      {available && (
+      {(available || isPreorder) && (
         <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border p-4 md:hidden z-40">
           <button
             onClick={handleAddToCart}
@@ -322,7 +322,7 @@ const ProductDetail = () => {
               <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
               <>
-                <ShoppingCart className="h-5 w-5" /> Add to Cart — {currency === 'AUD' ? '$' : currency}{totalPrice.toFixed(2)}
+                <ShoppingCart className="h-5 w-5" /> {isPreorder && !available ? 'Pre-order' : 'Add to Cart'} — {currency === 'AUD' ? '$' : currency}{totalPrice.toFixed(2)}
               </>
             )}
           </button>
