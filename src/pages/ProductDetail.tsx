@@ -53,6 +53,7 @@ const ProductDetail = () => {
   const compareAtPrice = variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : 0;
   const discount = compareAtPrice > price ? Math.round(((compareAtPrice - price) / compareAtPrice) * 100) : 0;
   const available = variant?.availableForSale ?? false;
+  const isPreorder = PREORDER_HANDLES.includes(product.handle);
   const currency = variant?.price.currencyCode || 'AUD';
   const related = allProducts.filter(p => p.node.handle !== product.handle).slice(0, 4);
 
