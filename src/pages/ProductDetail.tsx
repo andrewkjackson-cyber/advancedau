@@ -187,7 +187,7 @@ const ProductDetail = () => {
             {/* Quantity & ATC */}
             {(available || isPreorder) && (
               <div className="space-y-3 mb-6">
-                {isPreorder && !available && (
+                {isPreorder && (
                   <div className="p-3 bg-amber-500/10 rounded-lg border border-amber-500/30">
                     <p className="text-xs text-amber-600 dark:text-amber-400 font-medium">
                       ⏳ Pre-order: This item is currently being restocked. Please allow 7–14 business days for delivery.
