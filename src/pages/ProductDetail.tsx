@@ -44,9 +44,13 @@ const ProductDetail = () => {
   }
 
   const variant = product.variants.edges[selectedVariantIdx]?.node;
-  const matchedImage = product.images.edges.find(img => 
-    variant && img.node.altText?.toLowerCase().includes(variant.title.toLowerCase())
-  )?.node;
+  const matchedImage = product.images.edges.find(img => {
+    if (!variant || !img.node.altText) return false;
+    const alt = img.node.altText.toLowerCase();
+    const title = variant.title.toLowerCase();
+    // Direct match or both contain "10 pack"
+    return alt.includes(title) || (title.includes("10 pack") && alt.includes("10 pack"));
+  })?.node;
   const variantImage = variant?.image;
   const image = matchedImage || variantImage || product.images.edges[0]?.node;
   const price = variant ? parseFloat(variant.price.amount) : 0;
