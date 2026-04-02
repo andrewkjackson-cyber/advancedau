@@ -18,7 +18,6 @@ export interface Product {
   specifications: string;
   shippingNotes: string;
   isBestSeller?: boolean;
-  comingSoon?: boolean;
 }
 
 export const products: Product[] = [
