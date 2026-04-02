@@ -1,12 +1,9 @@
 import { useState, useMemo } from "react";
-import { ArrowUpDown, Loader2, PackageX, Clock } from "lucide-react";
+import { ArrowUpDown, Loader2, PackageX } from "lucide-react";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
-import { getComingSoonProducts } from "@/data/products";
 
 type SortOption = "default" | "price-asc" | "price-desc" | "name-asc";
-
-const comingSoonProducts = getComingSoonProducts();
 
 const Shop = () => {
   const [sort, setSort] = useState<SortOption>("default");
