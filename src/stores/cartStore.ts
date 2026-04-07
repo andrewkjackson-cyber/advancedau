@@ -142,7 +142,7 @@ export const useCartStore = create<CartStore>()(
       getCheckoutUrl: () => get().checkoutUrl,
 
       syncCart: async () => {
-        const { cartId, isSyncing, clearCart } = get();
+        const { cartId, isSyncing } = get();
         if (!cartId || isSyncing) return;
 
         set({ isSyncing: true });
@@ -150,7 +150,11 @@ export const useCartStore = create<CartStore>()(
           const data = await storefrontApiRequest(CART_QUERY, { id: cartId });
           if (!data) return;
           const cart = data?.data?.cart;
-          if (!cart || cart.totalQuantity === 0) clearCart();
+          // Only clear if the cart explicitly no longer exists on Shopify (null cart)
+          // Don't clear on totalQuantity === 0 as local state is source of truth
+          if (cart === null) {
+            get().clearCart();
+          }
         } catch (error) {
           console.error('Failed to sync cart with Shopify:', error);
         } finally {
