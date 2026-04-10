@@ -5,8 +5,6 @@ import { useShopifyProduct, useShopifyProducts } from "@/hooks/useShopifyProduct
 import { useCartStore } from "@/stores/cartStore";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
 
-const PREORDER_HANDLES = ["semaglutide-20mg"];
-
 const ProductDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const { data: product, isLoading, error } = useShopifyProduct(slug || "");
@@ -57,7 +55,7 @@ const ProductDetail = () => {
   const compareAtPrice = variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : 0;
   const discount = compareAtPrice > price ? Math.round(((compareAtPrice - price) / compareAtPrice) * 100) : 0;
   const available = variant?.availableForSale ?? false;
-  const isPreorder = PREORDER_HANDLES.includes(product.handle);
+  const isPreorder = (product.tags || []).some(tag => tag.toLowerCase() === 'preorder');
   const currency = variant?.price.currencyCode || 'AUD';
   const related = allProducts.filter(p => p.node.handle !== product.handle).slice(0, 4);
 
