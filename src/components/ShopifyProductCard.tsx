@@ -7,8 +7,6 @@ interface ShopifyProductCardProps {
   product: ShopifyProduct;
 }
 
-const PREORDER_HANDLES = ["semaglutide-20mg"];
-
 const ShopifyProductCard = ({ product }: ShopifyProductCardProps) => {
   const addItem = useCartStore(state => state.addItem);
   const isLoading = useCartStore(state => state.isLoading);
@@ -25,7 +23,7 @@ const ShopifyProductCard = ({ product }: ShopifyProductCardProps) => {
   const available = variant?.availableForSale ?? true;
   const currency = node.priceRange.minVariantPrice.currencyCode;
   const hasMultipleVariants = node.variants.edges.length > 1 && !(node.variants.edges.length === 1 && node.variants.edges[0]?.node.title === "Default Title");
-  const isPreorder = PREORDER_HANDLES.includes(node.handle);
+  const isPreorder = (node.tags || []).some(tag => tag.toLowerCase() === 'preorder');
 
   const handleAddToCart = async () => {
     if (!variant) return;

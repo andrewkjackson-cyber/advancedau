@@ -5,8 +5,6 @@ import { useShopifyProduct, useShopifyProducts } from "@/hooks/useShopifyProduct
 import { useCartStore } from "@/stores/cartStore";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
 
-const PREORDER_HANDLES = ["semaglutide-20mg"];
-
 const ProductDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const { data: product, isLoading, error } = useShopifyProduct(slug || "");
