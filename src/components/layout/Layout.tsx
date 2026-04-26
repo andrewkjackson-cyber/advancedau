@@ -1,6 +1,7 @@
 import { ReactNode, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import AnnouncementBar from "./AnnouncementBar";
+import PromoBanner from "./PromoBanner";
 import Header from "./Header";
 import Footer from "./Footer";
 import CartDrawer from "./CartDrawer";
@@ -26,6 +27,7 @@ const Layout = ({ children }: LayoutProps) => {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <PromoBanner />
       <AnnouncementBar />
       <Header />
       <main
