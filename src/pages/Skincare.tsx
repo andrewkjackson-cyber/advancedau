@@ -4,7 +4,7 @@ import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
 import skincareBundle from "@/assets/skincare-bundle.jpg";
 
-const SKINCARE_HANDLES = ["ghk-cu-face-mask", "ghk-cu-tallow-honey-balm", "ghk-cu-serum-30ml", "ghk-cu-serum"];
+const SKINCARE_HANDLES = ["ghk-cu-face-mask", "ghk-cu-tallow-honey-balm", "ghk-cu-serum-30ml"];
 
 const Skincare = () => {
   const { data: products = [], isLoading } = useShopifyProducts(50);
