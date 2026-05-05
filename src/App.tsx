@@ -18,6 +18,7 @@ import NotFound from "./pages/NotFound";
 import ResearchLibrary from "./pages/ResearchLibrary";
 import ArticleDetail from "./pages/ArticleDetail";
 import ReturnsPolicy from "./pages/ReturnsPolicy";
+import Skincare from "./pages/Skincare";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +33,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/shop" element={<Shop />} />
+            <Route path="/skincare" element={<Skincare />} />
             <Route path="/product/:slug" element={<ProductDetail />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/certificate-of-analysis" element={<CertificateOfAnalysis />} />

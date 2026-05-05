@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Truck, FlaskConical, ShieldCheck, BadgeCheck, Star, ArrowRight, FileCheck, Loader2 } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
+import skincareBundle from "@/assets/skincare-bundle.jpg";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
 import AutoplayBackgroundVideo from "@/components/AutoplayBackgroundVideo";
@@ -68,6 +69,14 @@ const Home = () => {
                 className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:opacity-90 transition-opacity"
               >
                 Shop Now <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/skincare"
+                className="group inline-flex items-center gap-2 bg-primary-foreground/10 backdrop-blur border border-teal-light/40 text-primary-foreground pl-1.5 pr-5 py-1.5 rounded-full font-medium hover:bg-primary-foreground/20 transition-colors"
+              >
+                <img src={skincareBundle} alt="" className="h-10 w-10 rounded-full object-cover" />
+                <span>Shop Skincare Range</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link
                 to="/certificate-of-analysis"
