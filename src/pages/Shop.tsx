@@ -4,20 +4,34 @@ import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
 
 type SortOption = "default" | "price-asc" | "price-desc" | "name-asc";
+type CategoryFilter = "all" | "peptides" | "skincare";
 
 const Shop = () => {
   const [sort, setSort] = useState<SortOption>("default");
+  const [category, setCategory] = useState<CategoryFilter>("all");
   const { data: products = [], isLoading, error } = useShopifyProducts(50);
 
+  const filtered = useMemo(() => {
+    if (category === "all") return products;
+    if (category === "skincare") return products.filter(p => p.node.tags?.includes("skincare"));
+    return products.filter(p => !p.node.tags?.includes("skincare"));
+  }, [products, category]);
+
   const sorted = useMemo(() => {
-    const list = [...products];
+    const list = [...filtered];
     switch (sort) {
       case "price-asc": list.sort((a, b) => parseFloat(a.node.priceRange.minVariantPrice.amount) - parseFloat(b.node.priceRange.minVariantPrice.amount)); break;
       case "price-desc": list.sort((a, b) => parseFloat(b.node.priceRange.minVariantPrice.amount) - parseFloat(a.node.priceRange.minVariantPrice.amount)); break;
       case "name-asc": list.sort((a, b) => a.node.title.localeCompare(b.node.title)); break;
     }
     return list;
-  }, [products, sort]);
+  }, [filtered, sort]);
+
+  const categories: { value: CategoryFilter; label: string }[] = [
+    { value: "all", label: "All" },
+    { value: "peptides", label: "Peptides" },
+    { value: "skincare", label: "Skincare" },
+  ];
 
   return (
     <div className="py-8 md:py-12">
