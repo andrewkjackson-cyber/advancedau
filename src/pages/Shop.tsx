@@ -44,6 +44,21 @@ const Shop = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 mb-8 pb-6 border-b border-border">
+          <div className="flex items-center gap-2 flex-wrap">
+            {categories.map(c => (
+              <button
+                key={c.value}
+                onClick={() => setCategory(c.value)}
+                className={`text-sm px-4 py-2 rounded-full border transition-colors ${
+                  category === c.value
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "bg-background border-border text-foreground hover:bg-surface-elevated"
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
           <div className="ml-auto flex items-center gap-2">
             <ArrowUpDown className="h-4 w-4 text-muted-foreground" />
             <select
