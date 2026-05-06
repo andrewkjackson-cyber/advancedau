@@ -4,20 +4,34 @@ import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
 
 type SortOption = "default" | "price-asc" | "price-desc" | "name-asc";
+type CategoryFilter = "all" | "peptides" | "skincare";
 
 const Shop = () => {
   const [sort, setSort] = useState<SortOption>("default");
+  const [category, setCategory] = useState<CategoryFilter>("all");
   const { data: products = [], isLoading, error } = useShopifyProducts(50);
 
+  const filtered = useMemo(() => {
+    if (category === "all") return products;
+    if (category === "skincare") return products.filter(p => p.node.tags?.includes("skincare"));
+    return products.filter(p => !p.node.tags?.includes("skincare"));
+  }, [products, category]);
+
   const sorted = useMemo(() => {
-    const list = [...products];
+    const list = [...filtered];
     switch (sort) {
       case "price-asc": list.sort((a, b) => parseFloat(a.node.priceRange.minVariantPrice.amount) - parseFloat(b.node.priceRange.minVariantPrice.amount)); break;
       case "price-desc": list.sort((a, b) => parseFloat(b.node.priceRange.minVariantPrice.amount) - parseFloat(a.node.priceRange.minVariantPrice.amount)); break;
       case "name-asc": list.sort((a, b) => a.node.title.localeCompare(b.node.title)); break;
     }
     return list;
-  }, [products, sort]);
+  }, [filtered, sort]);
+
+  const categories: { value: CategoryFilter; label: string }[] = [
+    { value: "all", label: "All" },
+    { value: "peptides", label: "Peptides" },
+    { value: "skincare", label: "Skincare" },
+  ];
 
   return (
     <div className="py-8 md:py-12">
@@ -30,6 +44,21 @@ const Shop = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 mb-8 pb-6 border-b border-border">
+          <div className="flex items-center gap-2 flex-wrap">
+            {categories.map(c => (
+              <button
+                key={c.value}
+                onClick={() => setCategory(c.value)}
+                className={`text-sm px-4 py-2 rounded-full border transition-colors ${
+                  category === c.value
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "bg-background border-border text-foreground hover:bg-surface-elevated"
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
           <div className="ml-auto flex items-center gap-2">
             <ArrowUpDown className="h-4 w-4 text-muted-foreground" />
             <select
