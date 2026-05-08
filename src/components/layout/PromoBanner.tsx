@@ -16,7 +16,7 @@ const PromoBanner = () => {
           <Sparkles className="h-4 w-4 shrink-0" />
           <span className="hidden sm:inline">Mother&apos;s Day Sale — </span>
           <span className="font-bold">20% OFF Sitewide</span>
-          <span className="hidden sm:inline text-white/80 text-xs">Applied at checkout · Limited time only</span>
+          <span className="text-white/80 text-xs">Applied at checkout · Limited time only</span>
           <ArrowRight className="h-3.5 w-3.5 shrink-0" />
         </Link>
       </div>
