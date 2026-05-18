@@ -35,7 +35,7 @@ const testimonials = [
 const Home = () => {
   const { data: products = [], isLoading } = useShopifyProducts(50);
 
-  const popularHandles = ["retatrutide-10mg", "ghk-cu-50mg", "ghk-cu-serum-30ml", "melanotan-ii-10mg", "mots-c", "tirzepatide-10mg", "tesamorelin-10mg", "klow-stack"];
+  const popularHandles = ["retatrutide-10mg", "ghk-cu-50mg", "ghk-cu-serum-30ml", "melanotan-ii-10mg", "mots-c-10mg", "tirzepatide-10mg", "tesamorelin-10mg", "klow"];
   const popularProducts = useMemo(() => {
     return popularHandles.map((h) => products.find((p) => p.node.handle === h)).filter(Boolean) as typeof products;
   }, [products]);
