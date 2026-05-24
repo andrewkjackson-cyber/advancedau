@@ -31,7 +31,6 @@ export const productCOAs: Record<string, COA[]> = {
     { type: "purity", packSize: "40mg", janoshikUrl: "https://verify.janoshik.com/tests/147139-Mots40_DV3WRUP9QPSZ", image: "/images/coa/mots-c-40mg.png" },
   ],
   "cjc-1295-no-dac": [
-    { type: "purity", packSize: "5mg", purity: "99.065%", janoshikUrl: "https://janoshik.com/tests/93215-CJC_No_DAC_5mg_8IQ8FHHMZWKC", image: "/images/coa/cjc-1295-no-dac-5mg.png" },
     { type: "purity", packSize: "10mg", janoshikUrl: "https://verify.janoshik.com/tests/147127-Cjcno_dac10_IA8PRTJ9N2VQ", image: "/images/coa/cjc-1295-no-dac-10mg.png" },
   ],
   "cjc-1295-ipamorelin": [
