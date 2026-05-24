@@ -101,10 +101,14 @@ export function getCOAsForHandle(handle: string): COA[] {
   const direct = productCOAs[handle];
   if (direct) return direct;
   const lower = handle.toLowerCase();
-  for (const key of Object.keys(productCOAs)) {
+  // Sort keys by length descending so the most specific match wins
+  // (e.g. "cjc-1295-ipamorelin" beats "ipamorelin" for handle "cjc-1295-ipamorelin-blend").
+  const keys = Object.keys(productCOAs).sort((a, b) => b.length - a.length);
+  for (const key of keys) {
     if (lower.includes(key) || key.includes(lower)) {
       return productCOAs[key];
     }
   }
   return [];
 }
+
