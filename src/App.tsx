@@ -19,6 +19,7 @@ import ResearchLibrary from "./pages/ResearchLibrary";
 import ArticleDetail from "./pages/ArticleDetail";
 import ReturnsPolicy from "./pages/ReturnsPolicy";
 import Skincare from "./pages/Skincare";
+import CertificateOfAnalysis from "./pages/CertificateOfAnalysis";
 
 const queryClient = new QueryClient();
 
