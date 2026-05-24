@@ -15,7 +15,7 @@ const ProductDetail = () => {
   const cartLoading = useCartStore(state => state.isLoading);
   const [quantity, setQuantity] = useState(1);
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
-  const [openAccordion, setOpenAccordion] = useState<string | null>("description");
+  const [openAccordion, setOpenAccordion] = useState<string | null>("coa");
   const [addBacWater, setAddBacWater] = useState(false);
   const [bacWaterQty, setBacWaterQty] = useState(1);
 
