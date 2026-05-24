@@ -52,6 +52,7 @@ const Header = () => {
             <Link to="/shop" className="text-sm font-medium text-foreground hover:text-primary transition-colors">Shop</Link>
             <Link to="/skincare" className="text-sm font-medium text-foreground hover:text-primary transition-colors">Skincare</Link>
             <Link to="/research" className="text-sm font-medium text-foreground hover:text-primary transition-colors">Research Library</Link>
+            <Link to="/certificate-of-analysis" className="text-sm font-medium text-foreground hover:text-primary transition-colors">COAs</Link>
             
             <div className="relative" onMouseEnter={() => setHelpOpen(true)} onMouseLeave={() => setHelpOpen(false)}>
               <button className="text-sm font-medium text-foreground hover:text-primary transition-colors flex items-center gap-1">
