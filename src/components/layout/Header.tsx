@@ -116,6 +116,7 @@ const Header = () => {
               <Link to="/shop" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors">Shop</Link>
               <Link to="/skincare" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors">Skincare</Link>
               <Link to="/research" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors">Research</Link>
+              <Link to="/certificate-of-analysis" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors">COAs</Link>
               
               <Link to="/contact" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors">Contact Us</Link>
               <Link to="/privacy-policy" onClick={() => setMobileOpen(false)} className="flex items-center justify-center py-3 text-sm font-medium bg-surface-elevated rounded-lg hover:bg-muted transition-colors text-center">Privacy Policy</Link>
