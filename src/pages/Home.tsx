@@ -78,12 +78,6 @@ const Home = () => {
                 <span>Shop Skincare Range</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
-              <Link
-                to="/certificate-of-analysis"
-                className="inline-flex items-center gap-2 border border-primary-foreground/30 text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:bg-primary-foreground/10 transition-colors"
-              >
-                <FileCheck className="h-4 w-4" /> View COAs
-              </Link>
             </div>
           </div>
         </div>
@@ -196,10 +190,10 @@ const Home = () => {
             Every batch tested. Every product verified. Your research deserves the best.
           </p>
           <Link
-            to="/certificate-of-analysis"
+            to="/shop"
             className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 rounded-lg font-medium hover:opacity-90 transition-opacity"
           >
-            <FileCheck className="h-4 w-4" /> View COA Library
+            <FileCheck className="h-4 w-4" /> Shop Tested Peptides
           </Link>
         </div>
       </section>
@@ -251,10 +245,10 @@ const Home = () => {
                 Every product we ship comes with a Certificate of Analysis confirming purity, identity, and composition.
               </p>
               <Link
-                to="/certificate-of-analysis"
+                to="/shop"
                 className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity"
               >
-                <FileCheck className="h-4 w-4" /> Browse COA Library
+                <FileCheck className="h-4 w-4" /> Shop Now — COA Included
               </Link>
             </div>
             <div className="w-full md:w-64 shrink-0">

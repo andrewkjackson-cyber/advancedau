@@ -2,14 +2,14 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ScrollToTop from "@/components/ScrollToTop";
 import Layout from "@/components/layout/Layout";
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
 import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
-import CertificateOfAnalysis from "./pages/CertificateOfAnalysis";
+
 import Contact from "./pages/Contact";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from "./pages/TermsAndConditions";
@@ -36,7 +36,7 @@ const App = () => (
             <Route path="/skincare" element={<Skincare />} />
             <Route path="/product/:slug" element={<ProductDetail />} />
             <Route path="/cart" element={<Cart />} />
-            <Route path="/certificate-of-analysis" element={<CertificateOfAnalysis />} />
+            <Route path="/certificate-of-analysis" element={<Navigate to="/shop" replace />} />
             <Route path="/research" element={<ResearchLibrary />} />
             <Route path="/research/:slug" element={<ArticleDetail />} />
             <Route path="/contact" element={<Contact />} />

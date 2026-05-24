@@ -4,6 +4,7 @@ import { ChevronRight, Minus, Plus, ShoppingCart, FlaskConical, Truck, ChevronDo
 import { useShopifyProduct, useShopifyProducts } from "@/hooks/useShopifyProducts";
 import { useCartStore } from "@/stores/cartStore";
 import ShopifyProductCard from "@/components/ShopifyProductCard";
+import ProductCOAs from "@/components/ProductCOAs";
 
 const ProductDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -87,8 +88,9 @@ const ProductDetail = () => {
     setOpenAccordion(prev => prev === id ? null : id);
   };
 
-  const accordions = [
+  const accordions: Array<{ id: string; title: string; content?: string; render?: () => JSX.Element }> = [
     { id: "description", title: "Description", content: product.description || "No description available." },
+    { id: "coa", title: "Certificate of Analysis", render: () => <ProductCOAs handle={product.handle} productTitle={product.title} /> },
   ];
 
   return (
@@ -290,7 +292,7 @@ const ProductDetail = () => {
                   </button>
                   {openAccordion === a.id && (
                     <div className="pb-4 text-sm text-muted-foreground leading-relaxed whitespace-pre-line animate-fade-in">
-                      {a.content}
+                      {a.render ? a.render() : a.content}
                     </div>
                   )}
                 </div>
