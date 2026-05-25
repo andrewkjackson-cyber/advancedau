@@ -26,7 +26,6 @@ export const productCOAs: Record<string, COA[]> = {
   ],
   "retatrutide": [
     { type: "purity", packSize: "10mg", purity: "99.053%", janoshikUrl: "https://verify.janoshik.com/tests/147117-Reta10_8T7LT7DR6QJQ", image: "/images/coa/retatrutide-10mg-purity.png" },
-    { type: "purity", packSize: "20mg", purity: "99.888%", janoshikUrl: "https://janoshik.com/tests/91648-Retatrutide_20mg_I49R42E5M568", image: "/images/coa/retatrutide-20mg.png" },
     { type: "heavy-metals", packSize: "10mg", janoshikUrl: "https://verify.janoshik.com/tests/147118-Reta10_L8FLD5FWV6Z6", image: "/images/coa/retatrutide-10mg.png" },
   ],
   "mots-c": [
