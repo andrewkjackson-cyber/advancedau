@@ -95,6 +95,16 @@ export const productCOAs: Record<string, COA[]> = {
   "ahk-cu": [
     { type: "purity", packSize: "50mg", janoshikUrl: "https://verify.janoshik.com/tests/147123-AHK50_QF33NWW5IHHN", image: "/images/coa/ahk-cu-50mg.png" },
   ],
+  // Alias: product handle spelled with "h" — share Epitalon COA
+  "epithalon": [
+    { type: "purity", packSize: "10mg", purity: "99.602%", janoshikUrl: "https://verify.janoshik.com/tests/147129-Epi10_CS5BZNT6Z68T", image: "/images/coa/epitalon-10mg.png" },
+  ],
+  // Skincare products that share the "ghk-cu" substring but have no peptide COA of their own.
+  // Explicit empty arrays prevent the fallback from attaching the raw GHK-Cu peptide report.
+  "ghk-cu-serum-30ml": [],
+  "ghk-cu-tallow-honey-balm": [],
+  "ghk-cu-face-mask": [],
+  "ghk-cu-3-in-1-skincare-bundle": [],
 };
 
 /**
