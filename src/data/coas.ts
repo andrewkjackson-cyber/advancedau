@@ -39,6 +39,9 @@ export const productCOAs: Record<string, COA[]> = {
   "cjc-1295-ipamorelin": [
     { type: "purity", packSize: "10mg", janoshikUrl: "https://verify.janoshik.com/tests/147126-Cjcipa10_FLP6AN832HLT", image: "/images/coa/cjc-1295-ipamorelin-10mg.png" },
   ],
+  "bpc-157-5mg-tb-500-5mg": [
+    { type: "purity", packSize: "10mg blend", janoshikUrl: "https://verify.janoshik.com/tests/147124-Bpctb10_TE5134V2S65M", image: "/images/coa/bpc-tb500-blend-10mg.png" },
+  ],
   "ipamorelin": [
     { type: "purity", packSize: "10mg", janoshikUrl: "https://verify.janoshik.com/tests/147134-Ipa10_85HJX7FXPNGK", image: "/images/coa/ipamorelin-10mg.png" },
   ],
