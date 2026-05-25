@@ -17,12 +17,15 @@ export const productCOAs: Record<string, COA[]> = {
     { type: "purity", packSize: "10mg", purity: "99.598%", janoshikUrl: "https://verify.janoshik.com/tests/147145-Tb500_10_2MM4HKHJVK7K", image: "/images/coa/tb-500-10mg.png" },
   ],
   "semaglutide": [
+    { type: "purity", packSize: "20mg", purity: "99.677%", janoshikUrl: "https://verify.janoshik.com/tests/147121-Sema20_UH7YHE2T1TYH", image: "/images/coa/semaglutide-20mg-purity.png" },
     { type: "heavy-metals", packSize: "20mg", janoshikUrl: "https://verify.janoshik.com/tests/147122-Sema20_I4YWTX5DNDGN", image: "/images/coa/semaglutide-20mg.png" },
   ],
   "tirzepatide": [
+    { type: "purity", packSize: "10mg", purity: "99.725%", janoshikUrl: "https://verify.janoshik.com/tests/147119-Tirz10_JKKIVLTPBKDX", image: "/images/coa/tirzepatide-10mg-purity.png" },
     { type: "heavy-metals", packSize: "10mg", janoshikUrl: "https://verify.janoshik.com/tests/147120-Tirz10_Z1XKK853BHVU", image: "/images/coa/tirzepatide-10mg.png" },
   ],
   "retatrutide": [
+    { type: "purity", packSize: "10mg", purity: "99.053%", janoshikUrl: "https://verify.janoshik.com/tests/147117-Reta10_8T7LT7DR6QJQ", image: "/images/coa/retatrutide-10mg-purity.png" },
     { type: "purity", packSize: "20mg", purity: "99.888%", janoshikUrl: "https://janoshik.com/tests/91648-Retatrutide_20mg_I49R42E5M568", image: "/images/coa/retatrutide-20mg.png" },
     { type: "heavy-metals", packSize: "10mg", janoshikUrl: "https://verify.janoshik.com/tests/147118-Reta10_L8FLD5FWV6Z6", image: "/images/coa/retatrutide-10mg.png" },
   ],
