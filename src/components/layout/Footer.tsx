@@ -68,6 +68,17 @@ const Footer = () => {
               Disclaimer: All products are sold strictly for research, laboratory, and analytical purposes only. Not for human consumption. Not intended to diagnose, treat, cure, or prevent any disease.
             </p>
           </div>
+          <p className="text-xs text-primary-foreground/40 text-center mt-6">
+            Site by{" "}
+            <a
+              href="https://aedo.studio/"
+              target="_blank"
+              rel="nofollow noopener"
+              className="hover:text-primary-foreground/80 transition-colors underline-offset-2 hover:underline"
+            >
+              Aedo Studio
+            </a>
+          </p>
         </div>
       </div>
     </footer>
