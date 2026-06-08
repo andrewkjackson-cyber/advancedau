@@ -78,6 +78,12 @@ const Home = () => {
                 <span>Shop Skincare Range</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
+              <Link
+                to="/certificate-of-analysis"
+                className="inline-flex items-center gap-2 bg-primary-foreground/10 backdrop-blur border border-teal-light/40 text-primary-foreground px-5 py-3 rounded-lg font-medium hover:bg-primary-foreground/20 transition-colors"
+              >
+                <FileCheck className="h-4 w-4" /> View COAs
+              </Link>
             </div>
           </div>
         </div>
