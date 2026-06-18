@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.png" type="image/png" />
+    <script>
+      (function () {
+        var allowed = ['advancedau.com', 'www.advancedau.com'];
+        if (allowed.indexOf(window.location.hostname) === -1) {
+          var meta = document.createElement('meta');
+          meta.name = 'robots';
+          meta.content = 'noindex, nofollow';
+          document.head.appendChild(meta);
+        }
+      })();
+    </script>
     <title>Advanced Peptides Australia</title>
     <meta name="description" content="Premium Peptides for Advanced Research">
     <meta name="author" content="Lovable" />
