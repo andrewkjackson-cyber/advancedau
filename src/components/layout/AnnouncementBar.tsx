@@ -1,23 +1,25 @@
-import { Truck, ShieldCheck, FlaskConical } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Sparkles, ArrowRight } from "lucide-react";
 
 const AnnouncementBar = () => {
   return (
-    <div className="bg-charcoal text-primary-foreground py-2 text-sm">
-      <div className="container mx-auto flex items-center justify-center gap-6 md:gap-10 flex-wrap px-4">
-        <span className="flex items-center gap-1.5">
-          <Truck className="h-3.5 w-3.5" />
-          Fast Australia-Wide Shipping
-        </span>
-        <span className="hidden sm:flex items-center gap-1.5">
-          <ShieldCheck className="h-3.5 w-3.5" />
-          Secure Payment
-        </span>
-        <span className="flex items-center gap-1.5">
-          <FlaskConical className="h-3.5 w-3.5" />
-          Research Use Only
-        </span>
+    <Link
+      to="/shop"
+      className="block relative overflow-hidden bg-gradient-to-r from-primary via-primary to-accent text-primary-foreground hover:opacity-95 transition-opacity"
+    >
+      <div className="container mx-auto px-4 py-3 md:py-4">
+        <div className="flex items-center justify-center gap-2 md:gap-4 text-center flex-wrap">
+          <Sparkles className="h-5 w-5 md:h-6 md:w-6 shrink-0" />
+          <span className="font-display font-extrabold tracking-tight text-base md:text-2xl uppercase">
+            EOFY Sale — 25% OFF Sitewide
+          </span>
+          <span className="hidden sm:inline text-xs md:text-sm font-medium opacity-90">
+            Auto-applied at checkout · Limited time
+          </span>
+          <ArrowRight className="h-4 w-4 md:h-5 md:w-5 shrink-0" />
+        </div>
       </div>
-    </div>
+    </Link>
   );
 };
 
