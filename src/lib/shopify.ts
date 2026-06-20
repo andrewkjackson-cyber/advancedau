@@ -284,6 +284,7 @@ function formatCheckoutUrl(checkoutUrl: string): string {
   try {
     const url = new URL(checkoutUrl);
     url.searchParams.set('channel', 'online_store');
+    url.searchParams.set('discount', 'EOFY25');
     return url.toString();
   } catch {
     return checkoutUrl;
