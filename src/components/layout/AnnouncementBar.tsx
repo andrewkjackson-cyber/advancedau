@@ -13,7 +13,7 @@ const AnnouncementBar = () => {
           <span className="font-display font-extrabold tracking-tight text-base md:text-2xl uppercase">
             EOFY Sale — 25% OFF Sitewide
           </span>
-          <span className="hidden sm:inline text-xs md:text-sm font-medium opacity-90">
+          <span className="text-xs md:text-sm font-medium opacity-90">
             Auto-applied at checkout · Limited time
           </span>
           <ArrowRight className="h-4 w-4 md:h-5 md:w-5 shrink-0" />
