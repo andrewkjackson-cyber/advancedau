@@ -20,7 +20,8 @@ const ShopifyProductCard = ({ product }: ShopifyProductCardProps) => {
   const discount = compareAtPrice > price
     ? Math.round(((compareAtPrice - price) / compareAtPrice) * 100)
     : 0;
-  const available = variant?.availableForSale ?? true;
+  const anyAvailable = node.variants.edges.some(v => v.node.availableForSale);
+  const available = hasMultipleVariantsCheck(node) ? anyAvailable : (variant?.availableForSale ?? true);
   const currency = node.priceRange.minVariantPrice.currencyCode;
   const hasMultipleVariants = node.variants.edges.length > 1 && !(node.variants.edges.length === 1 && node.variants.edges[0]?.node.title === "Default Title");
   const isPreorder = (node.tags || []).some(tag => tag.toLowerCase() === 'preorder');
